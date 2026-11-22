@@ -23,11 +23,25 @@ limitations under the License.
 
 using Gtk;
 
-public record ReportPageColumnSettings
+namespace InterfaceGtk4.Report;
+
+/// <summary>
+/// Налаштування колонки для звіту
+/// </summary>
+public record Columns<T> where T : GObject.Object
 {
+    /// <summary>
+    /// Заголовок колонки
+    /// </summary>
     public string Title { get; set; } = "";
 
+    /// <summary>
+    /// Функція створення клітинки
+    /// </summary>
     public required Func<Widget> Cell { get; init; }
 
-    public required Func<ReportRow, object?[]?> Value { get; init; }
+    /// <summary>
+    /// Функція заповнення даними
+    /// </summary>
+    public required Func<T, object?[]?> Value { get; init; }
 }

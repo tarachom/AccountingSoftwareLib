@@ -21,19 +21,19 @@ public partial class ThreeLabelReportCell : Box, IReportCell
 
     partial void Initialize()
     {
-        Append(Value1);
-        Append(Value2);
-        Append(Value3);
+        Append(Cell1);
+        Append(Cell2);
+        Append(Cell3);
     }
 
-    public LabelReportCell Value1 { get; } = LabelReportCell.New();
-    public LabelReportCell Value2 { get; } = LabelReportCell.New();
-    public LabelReportCell Value3 { get; } = LabelReportCell.New();
+    public LabelReportCell Cell1 { get; } = LabelReportCell.New();
+    public LabelReportCell Cell2 { get; } = LabelReportCell.New();
+    public LabelReportCell Cell3 { get; } = LabelReportCell.New();
 
-    public void SetValue(params object?[]? p)
+    public void SetValue(params ReadOnlySpan<object?> p)
     {
-        Value1.SetValue(p is { Length: > 0 } ? p[0] : null);
-        Value2.SetValue(p is { Length: > 1 } ? p[1] : null);
-        Value3.SetValue(p is { Length: > 2 } ? p[2] : null);
+        Cell1.SetValue(p is { Length: > 0 } ? p[0] : null);
+        Cell2.SetValue(p is { Length: > 1 } ? p[1] : null);
+        Cell3.SetValue(p is { Length: > 2 } ? p[2] : null);
     }
 }

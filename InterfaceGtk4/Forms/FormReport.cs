@@ -21,20 +21,40 @@ limitations under the License.
 Сайт:     accounting.org.ua
 */
 
-using AccountingSoftware;
+using Gtk;
 
-[GObject.Subclass<GObject.Object>()]
-public partial class ReportRow
+namespace InterfaceGtk4;
+
+/// <summary>
+/// Основа для класів:
+///     Звіт (Звіт)
+/// </summary>
+[GObject.Subclass<Form>]
+public abstract partial class FormReport : Form
 {
-    public static ReportRow New() => NewWithProperties([]);
+    /// <summary>
+    /// Верхній блок для кнопок
+    /// </summary>
+    protected Box HBoxTop = New(Orientation.Horizontal, 0);
 
     /// <summary>
-    /// Колекція полів
+    /// Середній блок
     /// </summary>
-    public Dictionary<string, object?> Fields { get; set; } = [];
+    protected Box HBoxBody = New(Orientation.Horizontal, 0);
 
-    /// <summary>
-    /// Колекція композитних полів
-    /// </summary>
-    public Dictionary<string, UuidAndText> CompositeFields { get; set; } = [];
+    protected NotebookFunction NotebookFuncReport { get; } = new NotebookFunction();
+
+    partial void Initialize()
+    {
+        //Кнопки
+        HBoxTop.MarginBottom = 10;
+        Append(HBoxTop);
+
+        //Середній блок
+        HBoxBody.MarginBottom = 2;
+        Append(HBoxBody);
+
+        //Блокнот
+        Append(NotebookFuncReport.CreateNotebook(null, true));
+    }
 }

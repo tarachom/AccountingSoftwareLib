@@ -21,7 +21,6 @@ limitations under the License.
 Сайт:     accounting.org.ua
 */
 
-using Gtk;
 using GObject;
 using AccountingSoftware;
 
@@ -32,23 +31,19 @@ public partial class PointerReportCell : LabelReportCell
 {
     public static new PointerReportCell New() => NewWithProperties([]);
 
-    public static PointerReportCell NewWithType(string type)
+    public Pointer? Pointer { get; set; } = null;
+
+    public override void SetValue(params ReadOnlySpan<object?> p)
     {
-        PointerReportCell w = NewWithProperties([]);
-        w.Type = type;
-        return w;
-    }
-
-    public string Type { get; set; } = "";
-
-    public UuidAndText? UuidText { get; set; } = null;
-
-    public override void SetValue(params object?[]? p)
-    {
-        if (p is { Length: > 0 } && p[0] is UuidAndText uuidText)
+        if (p is { Length: > 0 })
         {
-            UuidText = uuidText;
-            label.SetText(uuidText.Text);
+            if (p[0] is Pointer pointer)
+            {
+                Pointer = pointer;
+                label.SetText(pointer.Name);
+            }
+            else
+                label.SetText(p[0]?.ToString() ?? string.Empty);
         }
         else
             label.SetText(string.Empty);

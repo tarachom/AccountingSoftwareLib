@@ -37,10 +37,10 @@ public partial class LabelReportCell : Box, IReportCell
 
     public static LabelReportCell New() => NewWithProperties([]);
 
-    public virtual void SetValue(params object?[]? p)
+    public virtual void SetValue(params ReadOnlySpan<object?> p)
     {
-        if (p is { Length: > 0 } && p[0] is string text)
-            label.SetText(text);
+        if (p is { Length: > 0 })
+            label.SetText(p[0]?.ToString() ?? string.Empty);
         else
             label.SetText(string.Empty);
     }

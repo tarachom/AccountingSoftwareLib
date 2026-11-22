@@ -30,6 +30,7 @@ limitations under the License.
 using Gtk;
 using GObject;
 using AccountingSoftware;
+//using InterfaceGtk4.Report;
 
 namespace InterfaceGtk4;
 
@@ -38,94 +39,60 @@ namespace InterfaceGtk4;
 /// </summary>
 [Subclass<Box>("ReportPage")]
 [Template<AssemblyResource>("ReportPage.ui")]
-public abstract partial class ReportPage : Box
+public partial class ReportPage : Box
 {
     [Connect("button_action")] Button buttonAction;
     [Connect("vbox_head")] Box vBoxHead;
     [Connect("column_view")] ColumnView columnView;
-
-    public abstract Kernel Kernel { get; init; }
-    Gio.ListStore Store { get; } = Gio.ListStore.New(ReportRow.GetGType());
-
-    partial void Initialize()
-    {
-        columnView.Model = MultiSelection.New(Store);
-    }
+    public static ReportPage New() => NewWithProperties([]);
 
     /// <summary>
-    /// Налаштування колонок
+    /// Створення колонок із налаштувань та заповнення даними
     /// </summary>
-    public List<ReportPageColumnSettings> ColumnSettings { get; set; } = [];
-
-    /// <summary>
-    /// Створення колонок із налаштувань
-    /// </summary>
-    public void Columns()
+    public void Create<T>(IEnumerable<Report.Columns<T>> columns, IEnumerable<T> rows) where T : GObject.Object, GTypeProvider
     {
         //Створення колонок
-        foreach (var columnSettings in ColumnSettings)
         {
-            SignalListItemFactory factory = SignalListItemFactory.New();
-            factory.OnSetup += (_, args) =>
+            foreach (var column in columns)
             {
-                if (args.Object is not ListItem listItem) return;
-                listItem.Child = columnSettings.Cell();
-            };
-            factory.OnBind += (_, args) =>
-            {
-                if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not IReportCell cell) return;
-                if (listItem.Item is not ReportRow row) return;
-                cell.SetValue(columnSettings.Value(row));
-            };
-            factory.OnUnbind += (_, args) =>
-            {
-                if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not IReportCell cell) return;
-                cell.SetValue(null);
-            };
+                SignalListItemFactory factory = SignalListItemFactory.New();
+                factory.OnSetup += (_, args) =>
+                {
+                    if (args.Object is not ListItem listItem) return;
+                    listItem.Child = column.Cell();
+                };
+                factory.OnBind += (_, args) =>
+                {
+                    if (args.Object is not ListItem listItem) return;
+                    if (listItem.Child is IReportCell cell && listItem.Item is T row)
+                        cell.SetValue(column.Value(row));
+                };
+                factory.OnUnbind += (_, args) =>
+                {
+                    if (args.Object is not ListItem listItem) return;
+                    if (listItem.Child is IReportCell cell)
+                        cell.SetValue(null);
+                };
 
-            ColumnViewColumn column = ColumnViewColumn.New(columnSettings.Title, factory);
-            column.Resizable = true;
+                ColumnViewColumn columnItem = ColumnViewColumn.New(column.Title, factory);
+                columnItem.Resizable = true;
 
-            columnView.AppendColumn(column);
+                columnView.AppendColumn(columnItem);
+            }
+
+            {
+                /* Пуста колонка для заповнення вільного простору */
+                ColumnViewColumn columnItem = ColumnViewColumn.New(null, null);
+                columnItem.Resizable = columnItem.Expand = true;
+                columnView.AppendColumn(columnItem);
+            }
         }
 
-        { /* Пуста колонка для заповнення вільного простору */
-            ColumnViewColumn column = ColumnViewColumn.New(null, null);
-            column.Resizable = true;
-            column.Expand = true;
-            columnView.AppendColumn(column);
-        }
+        //Сховище
+        Gio.ListStore Store = Gio.ListStore.New(T.GetGType());
+        columnView.Model = MultiSelection.New(Store);
+
+        //Заповнення даними
+        Store.Splice(0, Store.GetNItems(), [.. rows], (uint)rows.Count());
     }
-
-    /// <summary>
-    /// Запит
-    /// </summary>
-    public string Query { get; set; } = "";
-
-    /// <summary>
-    /// Параметри запиту
-    /// </summary>
-    public Dictionary<string, object>? ParamQuery { get; set; } = null;
-
-    /// <summary>
-    /// Вибірка даних
-    /// </summary>
-    public async Task Select()
-    {
-        RecordResult = await Kernel.DataBase.SelectRequest(Query, ParamQuery);
-    }
-
-    /// <summary>
-    /// Результат виконання запиту
-    /// </summary>
-    public SelectRequest_Record RecordResult { get; set; } = new();
-
-    /// <summary>
-    /// 
-    /// </summary>
-    /// <param name="rows"></param>
-    public void Fill(List<GObject.Object> rows) =>
-        Store.Splice(0, Store.GetNItems(), [.. rows], (uint)rows.Count);
 }

@@ -21,12 +21,9 @@ limitations under the License.
 Сайт:     accounting.org.ua
 */
 
-using Gtk;
-using GObject;
-
 namespace InterfaceGtk4;
 
 public interface IReportCell
 {
-    public void SetValue(params object?[]? p);
+    public void SetValue(params ReadOnlySpan<object?> p);
 }

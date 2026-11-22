@@ -2,11 +2,13 @@
 <interface>
     <template class="ReportPage" parent="GtkBox">
         <property name="orientation">vertical</property>
+        <!--
         <property name="spacing">10</property>
         <property name="margin-start">6</property>
         <property name="margin-end">6</property>
         <property name="margin-top">6</property>
         <property name="margin-bottom">6</property>
+        -->
 
         <!-- Верхній тулбар -->
         <child>
