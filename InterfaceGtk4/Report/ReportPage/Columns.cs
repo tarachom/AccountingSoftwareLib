@@ -27,6 +27,7 @@ namespace InterfaceGtk4.Report;
 
 /// <summary>
 /// Налаштування колонки для звіту
+/// T - модель даних
 /// </summary>
 public record Columns<T> where T : GObject.Object
 {

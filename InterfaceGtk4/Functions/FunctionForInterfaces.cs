@@ -39,20 +39,21 @@ namespace InterfaceGtk4;
 /// </summary>
 public static class FunctionForInterfaces
 {
+    /// <summary>
+    /// Кеш завантажених шаблонів
+    /// </summary>
     private static readonly ConcurrentDictionary<string, string> Cache = new();
 
-    static Builder GetBuilder(string template)
+    /// <summary>
+    /// Читає з ресурсів ui файл і створює та повертає Builder
+    /// </summary>
+    /// <param name="template">Назва шаблону в ресурсах</param>
+    /// <returns>Builder</returns>
+    static Builder GetBuilder(string template) => Builder.NewFromString(Cache.GetOrAdd(template, x =>
     {
-        var assembly = Assembly.GetCallingAssembly();
-        string xml = Cache.GetOrAdd(template, t =>
-        {
-            using var stream = assembly.GetManifestResourceStream(t) ?? throw new Exception($"Помилка завантаження шаблону '{t}' з ресурсів");
-            using var reader = new StreamReader(stream, Encoding.UTF8);
-            return reader.ReadToEnd();
-        });
-
-        return Builder.NewFromString(xml, -1);
-    }
+        GLib.Bytes bytes = AssemblyResource.Load(template);
+        return Encoding.UTF8.GetString(bytes.GetRegionSpan<byte>(0, bytes.GetSize()));
+    }), -1);
 
     #region Document
 

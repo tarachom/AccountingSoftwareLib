@@ -27,7 +27,7 @@ using Gtk;
 namespace InterfaceGtk4;
 
 /// <summary>
-/// Клітинка табличної частини - Іконка
+/// Клітинка табличної частини - Іконка+Текст
 /// </summary>
 [GObject.Subclass<Box>]
 public partial class ImageLabelTablePartCell : Box

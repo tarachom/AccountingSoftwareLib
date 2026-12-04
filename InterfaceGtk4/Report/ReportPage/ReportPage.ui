@@ -26,6 +26,15 @@
                         </style>
                     </object>
                 </child>
+                <child>
+                    <object class="GtkButton" id="button_export_excel">
+                        <property name="icon-name">x-office-spreadsheet</property>
+                        <property name="tooltip-text">Вивантажити в Ексель файл</property>
+                        <style>
+                            <class name="flat" />
+                        </style>
+                    </object>
+                </child>
             </object>
         </child>
 

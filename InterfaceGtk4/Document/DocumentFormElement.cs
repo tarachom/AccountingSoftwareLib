@@ -49,31 +49,6 @@ public abstract partial class DocumentFormElement : FormElement
     protected Box HBoxName = Box.New(Orientation.Horizontal, 0);
 
     /// <summary>
-    /// Горизонтальний бокс для коментаря
-    /// </summary>
-    protected Box HBoxComment = Box.New(Orientation.Horizontal, 0);
-
-    /// <summary>
-    /// Панель з двох колонок (верх і низ)
-    /// </summary>
-    protected Paned HPanedTop = Paned.New(Orientation.Vertical);
-
-    /// <summary>
-    /// Верхній контейнер
-    /// </summary>
-    protected Box HBoxTopContainer = Box.New(Orientation.Horizontal, 0);
-
-    /// <summary>
-    /// Блокнот для табличних частин і додаткових реквізитів
-    /// </summary>
-    protected Notebook NotebookTablePart = Notebook.New();
-
-    /// <summary>
-    /// Контейнер для додаткових реквізитів який вкладається у вкладку блокноту "Додаткові реквізити"
-    /// </summary>
-    protected Box HBoxOtherContainer = Box.New(Orientation.Horizontal, 0);
-
-    /// <summary>
     /// Кнопки "Зберегти та провести", "Провести", "Зберегти"
     /// </summary>
     Button bSaveAndSpend = Button.NewWithLabel("Провести та закрити");
@@ -82,22 +57,21 @@ public abstract partial class DocumentFormElement : FormElement
 
     partial void Initialize()
     {
-        bSaveAndSpend.MarginEnd = 10;
+        bSaveAndSpend.MarginEnd = bSpend.MarginEnd = bSave.MarginEnd = 10;
+
         bSaveAndSpend.OnClicked += (_, _) => BeforeAndAfterSave(true, true);
         HBoxTop.Append(bSaveAndSpend);
 
-        bSpend.MarginEnd = 10;
         bSpend.OnClicked += (_, _) => BeforeAndAfterSave(true);
         HBoxTop.Append(bSpend);
 
-        bSave.MarginEnd = 10;
         bSave.OnClicked += (_, _) => BeforeAndAfterSave(false);
         HBoxTop.Append(bSave);
 
         //Лінки: Проводки та В журналі
         CreateLinks(HBoxTop, [
             new("Проводки", () => { if (UniqueID != null) ReportSpendTheDocument(UniqueID); }),
-            new("В журналі", async () => { if (UniqueID != null) await InJournal(UniqueID); })
+            new("В списку", async () => { if (UniqueID != null) await InJournal(UniqueID); })
         ]);
 
         //Індикатор стану блокування
@@ -142,23 +116,19 @@ public abstract partial class DocumentFormElement : FormElement
     /// <param name="ДатаДок">Дата</param>
     protected void CreateDocName(string НазваДок, Widget НомерДок, Widget ДатаДок)
     {
+        //Локальна функція - створює назву і додає віджет в HBoxName
+        void Add(string name, Widget widget)
         {
-            Label label = Label.New($"{НазваДок} №:");
+            Label label = Label.New(name);
             label.MarginEnd = 5;
             HBoxName.Append(label);
 
-            НомерДок.MarginEnd = 5;
-            HBoxName.Append(НомерДок);
+            widget.MarginEnd = 5;
+            HBoxName.Append(widget);
         }
 
-        {
-            Label label = Label.New("від:");
-            label.MarginEnd = 5;
-            HBoxName.Append(label);
-
-            ДатаДок.MarginEnd = 5;
-            HBoxName.Append(ДатаДок);
-        }
+        Add($"{НазваДок} №:", НомерДок);
+        Add("від:", ДатаДок);
     }
 
     /// <summary>

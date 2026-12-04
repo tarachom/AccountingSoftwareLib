@@ -40,6 +40,11 @@ namespace AccountingSoftware
         }
 
         /// <summary>
+        /// Поле Власник
+        /// </summary>
+        public const string OWNER = "owner"; //!!! Зробити один базовий клас для таб частин
+
+        /// <summary>
         /// Запит SELECT
         /// </summary>
         public Query QuerySelect { get; set; }
@@ -112,8 +117,8 @@ namespace AccountingSoftware
 
             //Відбір по власнику
             {
-                QuerySelect.Where.RemoveAll(w => w.Name == "owner");
-                QuerySelect.Where.Add(new Where("owner", Comparison.EQ, ownerUnigueID.UGuid));
+                QuerySelect.Where.RemoveAll(w => w.Name == OWNER);
+                QuerySelect.Where.Add(new Where(OWNER, Comparison.EQ, ownerUnigueID.UGuid));
             }
 
             await Kernel.DataBase.SelectDocumentTablePartRecords(QuerySelect, FieldValueList, JoinValue);

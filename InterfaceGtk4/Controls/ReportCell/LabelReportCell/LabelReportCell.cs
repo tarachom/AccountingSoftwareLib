@@ -27,7 +27,7 @@ using GObject;
 namespace InterfaceGtk4;
 
 /// <summary>
-/// 
+/// Текстова клітинка для звіту
 /// </summary>
 [Subclass<Box>("LabelReportCell")]
 [Template<AssemblyResource>("LabelReportCell.ui")]
@@ -37,6 +37,10 @@ public partial class LabelReportCell : Box, IReportCell
 
     public static LabelReportCell New() => NewWithProperties([]);
 
+    /// <summary>
+    /// Запис даних в клітинку
+    /// </summary>
+    /// <param name="p">Параметри</param>
     public virtual void SetValue(params ReadOnlySpan<object?> p)
     {
         if (p is { Length: > 0 })

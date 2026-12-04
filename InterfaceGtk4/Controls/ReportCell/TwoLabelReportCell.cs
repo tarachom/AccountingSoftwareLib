@@ -16,15 +16,18 @@ public partial class TwoLabelReportCell : Box, IReportCell
     {
         TwoLabelReportCell w = NewWithProperties([]);
         w.SetOrientation(orientation);
+        w.Separator.SetOrientation(orientation);
         return w;
     }
 
     partial void Initialize()
     {
         Append(Cell1);
+        Append(Separator);
         Append(Cell2);
     }
 
+    public Separator Separator { get; } = Separator.New(Orientation.Horizontal);
     public LabelReportCell Cell1 { get; } = LabelReportCell.New();
     public LabelReportCell Cell2 { get; } = LabelReportCell.New();
 

@@ -44,11 +44,6 @@ public abstract partial class DirectoryFormElement : FormElement
     protected Box HBoxTop = Box.New(Orientation.Horizontal, 0);
 
     /// <summary>
-    /// Панель з двох колонок для полів
-    /// </summary>
-    protected Paned HPanedTop = Paned.New(Orientation.Horizontal);
-
-    /// <summary>
     /// Кнопки "Зберегти та закрити", "Зберегти"
     /// </summary>
     Button bSaveAndClose = Button.NewWithLabel("Зберегти та закрити");
@@ -56,13 +51,18 @@ public abstract partial class DirectoryFormElement : FormElement
 
     partial void Initialize()
     {
-        bSaveAndClose.MarginEnd = 10;
+        bSaveAndClose.MarginEnd = bSave.MarginEnd = 10;
+
         bSaveAndClose.OnClicked += (_, _) => BeforeAndAfterSave(true);
         HBoxTop.Append(bSaveAndClose);
 
-        bSave.MarginEnd = 10;
         bSave.OnClicked += (_, _) => BeforeAndAfterSave();
         HBoxTop.Append(bSave);
+
+        //Лінки: Проводки та В журналі
+        CreateLinks(HBoxTop, [
+            new("В списку", async () => { if (UniqueID != null) await InJournal(UniqueID); })
+        ]);
 
         //Індикатор стану блокування
         HBoxTop.Append(LockInfo);
@@ -125,4 +125,13 @@ public abstract partial class DirectoryFormElement : FormElement
                 NotebookFunc?.RenamePage(Caption, GetName());
         }
     }
+
+    #region Abstract Function
+
+    /// <summary>
+    /// Знайти в журналі
+    /// </summary>
+    protected abstract Task InJournal(UniqueID uniqueID);
+
+    #endregion
 }

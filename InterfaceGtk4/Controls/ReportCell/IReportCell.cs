@@ -23,7 +23,14 @@ limitations under the License.
 
 namespace InterfaceGtk4;
 
+/// <summary>
+/// Інтерфейс для клітинок звіту
+/// </summary>
 public interface IReportCell
 {
+    /// <summary>
+    /// Запис даних в клітинку
+    /// </summary>
+    /// <param name="p">Параметри</param>
     public void SetValue(params ReadOnlySpan<object?> p);
 }

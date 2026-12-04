@@ -59,7 +59,7 @@ public abstract partial class DocumentFormJournalSmall : DocumentFormJournalBase
             button.AddCssClass("toolbar");
             button.AddCssClass("flat");
             button.MarginEnd = 5;
-            button.TooltipText = "Відкрити";
+            button.TooltipText = "Відкрити окремо як вкладку";
             button.OnClicked += OnOpenPageList;
             HBoxToolbarTop.Append(button);
         }

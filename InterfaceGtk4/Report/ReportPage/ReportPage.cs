@@ -29,8 +29,6 @@ limitations under the License.
 
 using Gtk;
 using GObject;
-using AccountingSoftware;
-//using InterfaceGtk4.Report;
 
 namespace InterfaceGtk4;
 
@@ -42,6 +40,7 @@ namespace InterfaceGtk4;
 public partial class ReportPage : Box
 {
     [Connect("button_action")] Button buttonAction;
+    [Connect("button_export_excel")] Button buttonExportExcel;
     [Connect("vbox_head")] Box vBoxHead;
     [Connect("column_view")] ColumnView columnView;
     public static ReportPage New() => NewWithProperties([]);
@@ -59,19 +58,20 @@ public partial class ReportPage : Box
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
+                    //Створення клітинки з функції
                     listItem.Child = column.Cell();
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Child is IReportCell cell && listItem.Item is T row)
-                        cell.SetValue(column.Value(row));
+                        cell.SetValue(column.Value(row)); //Встановлення значень
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Child is IReportCell cell)
-                        cell.SetValue(null);
+                        cell.SetValue(null); //Обнулення значень
                 };
 
                 ColumnViewColumn columnItem = ColumnViewColumn.New(column.Title, factory);

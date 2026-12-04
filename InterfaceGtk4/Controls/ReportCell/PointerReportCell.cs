@@ -23,16 +23,39 @@ limitations under the License.
 
 using GObject;
 using AccountingSoftware;
+using Gtk;
 
 namespace InterfaceGtk4;
 
+/// <summary>
+/// Клітинка для звіту з можливістю відкрити об'єкт чи список за посиланням
+/// </summary>
 [Subclass<LabelReportCell>("PointerReportCell")]
 public partial class PointerReportCell : LabelReportCell
 {
+    partial void Initialize()
+    {
+        GestureClick gesture = GestureClick.New();
+        gesture.OnPressed += (_, args) => { if (OnActivate != null && Pointer != null && args.NPress >= 2) OnActivate.Invoke(Pointer); };
+        AddController(gesture);
+    }
+
     public static new PointerReportCell New() => NewWithProperties([]);
 
+    /// <summary>
+    /// Вказівник
+    /// </summary>
     public Pointer? Pointer { get; set; } = null;
 
+    /// <summary>
+    /// Процедура для відкриття
+    /// </summary>
+    public Action<Pointer>? OnActivate { get; set; } = null;
+
+    /// <summary>
+    /// Запис даних в клітинку
+    /// </summary>
+    /// <param name="p">Параметри</param>
     public override void SetValue(params ReadOnlySpan<object?> p)
     {
         if (p is { Length: > 0 })
