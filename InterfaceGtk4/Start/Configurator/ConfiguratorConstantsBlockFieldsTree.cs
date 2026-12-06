@@ -55,7 +55,7 @@ public class ConfiguratorConstantsBlockFieldsTree(ConfigurationConstantsBlock bl
         {
             var row = ConfiguratorItemRow.New();
             row.Group = "ConstGroup";
-            row.Name = Block.Name;
+            row.Name = "Константи";
             row.Obj = Block;
 
             Store.Append(row);
