@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+    <template class="PointerControl" parent="GtkBox">
+        <property name="orientation">horizontal</property>
+
+        <child>
+            <object class="GtkLabel" id="label_caption">
+                <property name="margin-end">5</property>
+            </object>
+        </child>
+
+        <child>
+            <object class="GtkBox" id="hbox">
+                <property name="orientation">horizontal</property>
+                <property name="spacing">0</property>
+                <style>
+                    <class name="linked" />
+                </style>
+
+                <child>
+                    <object class="GtkEntry" id="entry_presentation">
+                        <property name="editable">false</property>
+                    </object>
+                </child>
+
+                <child>
+                    <object class="GtkButton" id="button_open" />
+                </child>
+
+                <child>
+                    <object class="GtkButton" id="button_clear" />
+                </child>
+            </object>
+        </child>
+    </template>
+</interface>

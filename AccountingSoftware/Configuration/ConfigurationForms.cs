@@ -72,6 +72,11 @@ namespace AccountingSoftware
         /// </summary>
         public TypeLang Lang { get; set; } = TypeLang.CSharp;
 
+        /// <summary>
+        /// Абстрактний клас форми 
+        /// </summary>
+        public bool Abstract { get; set; }
+
         #region Для форми елементу (Type == TypeForms.Element)
 
         /// <summary>
@@ -124,6 +129,7 @@ namespace AccountingSoftware
             {
                 LatinName = this.LatinName,
                 Lang = this.Lang,
+                Abstract = this.Abstract,
                 GeneratedCode = this.GeneratedCode,
                 TabularList = this.TabularList,
                 NotSaveToFile = this.NotSaveToFile,

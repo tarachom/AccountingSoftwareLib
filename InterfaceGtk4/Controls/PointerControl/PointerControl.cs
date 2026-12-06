@@ -22,63 +22,32 @@ limitations under the License.
 */
 
 using Gtk;
-using AccountingSoftware;
+using GObject;
+//using AccountingSoftware;
 
 namespace InterfaceGtk4;
 
 /// <summary>
 /// Основа для контрола Вказівник
 /// </summary>
-[GObject.Subclass<Box>]
-public abstract partial class PointerControl : Box
+[Subclass<Box>("PointerControl")]
+[Template<AssemblyResource>("PointerControl.ui")]
+public partial class PointerControl : Box
 {
-    Label labelCaption = Label.New(null);
-    protected Box HBox { get; init; } = New(Orientation.Horizontal, 0);
-    Entry entryText = Entry.New();
-    Button bClear = Button.New();
+    [Connect("label_caption")] Label labelCaption;
+    [Connect("hbox")] protected Box HBox;
+    [Connect("entry_presentation")] Entry entryPresentation;
+    [Connect("button_open")] Button buttonOpen;
+    [Connect("button_clear")] Button buttonClear;
 
     partial void Initialize()
     {
-        SetOrientation(Orientation.Horizontal);
+        buttonOpen.Child = Image.NewFromPixbuf(Icon.ForButton.Find);
+        buttonOpen.OnClicked += OpenSelect;
 
-        labelCaption.MarginEnd = 5;
-        Append(labelCaption);
-
-        HBox.AddCssClass("linked");
-        Append(HBox);
-
-        entryText.Editable = false;
-        HBox.Append(entryText);
-
-        /*
-        entryText.SetIconFromIconName(EntryIconPosition.Secondary, "window-close-symbolic");
-        entryText.SetIconActivatable(EntryIconPosition.Secondary, true);
-        entryText.OnIconPress += (sender, args) =>
-        {
-            if (args.IconPos == EntryIconPosition.Secondary)
-                OnClear(bClear, new());
-        };
-        */
-
-        //entryText.MarginEnd = 2;
-
-        Button bOpen = Button.New();
-        bOpen.Child = Image.NewFromPixbuf(Icon.ForButton.Find);
-        //bOpen.MarginEnd = 2;
-        bOpen.OnClicked += OpenSelect;
-        HBox.Append(bOpen);
-
-        bClear.Child = Image.NewFromPixbuf(Icon.ForButton.Clean);
-        bClear.OnClicked += OnClear;
-        HBox.Append(bClear);
+        buttonClear.Child = Image.NewFromPixbuf(Icon.ForButton.Clean);
+        buttonClear.OnClicked += OnClear;
     }
-
-    /// <summary>
-    /// Відкрита папка.
-    /// Використовується при загрузці дерева щоб приховати вітку.
-    /// Актуально у випадку вибору родича, щоб не можна було вибрати у якості родича відкриту папку
-    /// </summary>
-    public UniqueID? OpenFolder { get; set; } = null;
 
     #region Virtual Function
 
@@ -102,6 +71,9 @@ public abstract partial class PointerControl : Box
     /// </summary>
     public Action? AfterClearFunc { get; set; } = null;
 
+    /// <summary>
+    /// Назва
+    /// </summary>
     public string Caption
     {
         get => labelCaption.GetText();
@@ -114,36 +86,48 @@ public abstract partial class PointerControl : Box
         }
     }
 
+    /// <summary>
+    /// Ширина тексту
+    /// </summary>
     public int WidthPresentation
     {
-        get => entryText.WidthRequest;
-        set => entryText.WidthRequest = value;
+        get => entryPresentation.WidthRequest;
+        set => entryPresentation.WidthRequest = value;
     }
 
+    /// <summary>
+    /// Встановлення тексту
+    /// </summary>
     protected string Presentation
     {
-        get => entryText.GetText();
+        get => entryPresentation.GetText();
         set
         {
-            entryText.SetText(value);
-            entryText.TooltipText = value;
+            entryPresentation.SetText(value);
+            entryPresentation.TooltipText = value;
         }
     }
 
+    /// <summary>
+    /// Встановлення додаткового стилю
+    /// </summary>
     public string CssClass
     {
         set
         {
-            foreach (var className in entryText.GetCssClasses())
-                entryText.RemoveCssClass(className);
+            foreach (var className in entryPresentation.GetCssClasses())
+                entryPresentation.RemoveCssClass(className);
 
             if (!string.IsNullOrEmpty(value))
-                entryText.AddCssClass(value);
+                entryPresentation.AddCssClass(value);
         }
     }
 
+    /// <summary>
+    /// Доступність кнопки очищення
+    /// </summary>
     public bool ClearSensetive
     {
-        set => bClear.Sensitive = value;
+        set => buttonClear.Sensitive = value;
     }
 }

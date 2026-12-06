@@ -1912,6 +1912,7 @@ namespace AccountingSoftware
                     string desc = tableForm.Current?.SelectSingleNode("Desc")?.Value ?? "";
                     string type = tableForm.Current?.SelectSingleNode("Type")?.Value ?? "";
                     string lang = tableForm.Current?.SelectSingleNode("Lang")?.Value ?? "";
+                    string abstractCode = tableForm.Current?.SelectSingleNode("Abstract")?.Value ?? "";
                     string genCode = GetUnZipAndBase64TextFromNode(tableForm.Current?.SelectSingleNode("GeneratedCode"));
 
                     string notSaveToFile = tableForm.Current?.SelectSingleNode("NotSaveToFile")?.Value ?? "";
@@ -1929,6 +1930,7 @@ namespace AccountingSoftware
                     ConfigurationForms form = new(name, fullName, desc, typeForms)
                     {
                         Lang = typeLang,
+                        Abstract = abstractCode == "1",
                         LatinName = latinName,
                         NotSaveToFile = notSaveToFile == "1",
                         GeneratedCode = genCode
@@ -3267,6 +3269,11 @@ namespace AccountingSoftware
                 nodeLang.InnerText = form.Value.Lang.ToString();
                 nodeForm.AppendChild(nodeLang);
 
+                //Абстрактний клас форми
+                XmlElement nodeAbstract = xmlConfDocument.CreateElement("Abstract");
+                nodeAbstract.InnerText = form.Value.Abstract ? "1" : "0";
+                nodeForm.AppendChild(nodeAbstract);
+
                 XmlElement nodeGeneratedCode = SetZipAndBase64TextToNode(xmlConfDocument, "GeneratedCode", form.Value.GeneratedCode);
                 nodeForm.AppendChild(nodeGeneratedCode);
 
@@ -3736,7 +3743,7 @@ namespace AccountingSoftware
 
                 SaveJournalTabularList(Conf, journal.Value.Fields, journal.Value.TabularList, xmlConfDocument, nodeJournal);
 
-                
+
             }
         }
 
@@ -3769,8 +3776,6 @@ namespace AccountingSoftware
                 }
             }
         }
-
-
 
         /// <summary>
         /// Зберегти документи
