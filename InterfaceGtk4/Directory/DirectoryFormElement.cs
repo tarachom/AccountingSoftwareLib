@@ -90,7 +90,11 @@ public abstract partial class DirectoryFormElement : FormElement
         DefaultGrabFocus();
 
         NotebookFunc?.SpinnerOn(GetName());
+
+        await AssignValueStart();
         await AssignValue();
+        await AssignValueEnd();
+        
         NotebookFunc?.SpinnerOff(GetName());
     }
 
@@ -100,12 +104,15 @@ public abstract partial class DirectoryFormElement : FormElement
     /// <param name="closePage"></param>
     async void BeforeAndAfterSave(bool closePage = false)
     {
-        GetValue();
+        bool isNew = IsNew;
 
         NotebookFunc?.SensitivePage(GetName(), false);
         NotebookFunc?.SpinnerOn(GetName());
 
-        bool isNew = IsNew;
+        GetValueStart();
+        GetValue();
+        GetValueEnd();
+
         bool isSave = await Save();
 
         NotebookFunc?.SpinnerOff(GetName());

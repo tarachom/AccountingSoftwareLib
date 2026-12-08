@@ -82,9 +82,19 @@ public abstract partial class FormElement : Form
     public abstract Task SetValue();
 
     /// <summary>
+    /// Додаткова функція яка викликається із SetValue перед присвоєнням значення
+    /// </summary>
+    public virtual Task AssignValueStart() => Task.CompletedTask;
+
+    /// <summary>
     /// Додаткова функція яка викликається із SetValue
     /// </summary>
     public abstract Task AssignValue();
+
+    /// <summary>
+    /// Додаткова функція яка викликається із SetValue після присвоєння значення.
+    /// </summary>
+    public virtual Task AssignValueEnd() => Task.CompletedTask;
 
     /// <summary>
     /// Фокус за стандартом
@@ -92,9 +102,19 @@ public abstract partial class FormElement : Form
     public virtual void DefaultGrabFocus() { }
 
     /// <summary>
+    /// Додаткова функція яка викликається перед зчитуванням значень
+    /// </summary>
+    public virtual void GetValueStart() { }
+
+    /// <summary>
     /// Зчитування значень
     /// </summary>
     protected abstract void GetValue();
+
+    /// <summary>
+    /// Додаткова функція яка викликається після зчитування значень
+    /// </summary>
+    public virtual void GetValueEnd() { }
 
     /// <summary>
     /// Збереження

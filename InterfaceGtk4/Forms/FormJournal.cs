@@ -516,13 +516,19 @@ public abstract partial class FormJournal : Form
     /// <summary>
     /// Задає параметри сторінок
     /// </summary>
-    /// <param name="size"></param>
-    /// <param name="position"></param>
+    /// <param name="size">Розмір сторінки</param>
+    /// <param name="position">Позиціювання вибірки на початку</param>
     public void SetPagesSettings(int size, Pages.StartingPosition position = Pages.StartingPosition.Start)
     {
         PageSize = size;
         PageStartingPosition = position;
     }
+
+    /// <summary>
+    /// Задає параметри сторінок
+    /// </summary>
+    /// <param name="size">Розмір сторінки</param>
+    public void SetPagesSettings(int size) => PageSize = size;
 
     /// <summary>
     /// Розбивка на сторінки

@@ -28,6 +28,15 @@ namespace AccountingSoftware
     /// </summary>
     public abstract class DirectoryObject(Kernel kernel, string table, string typeDirectory, string[] fieldsArray, bool versionsHistory = false) : Object(kernel, table, fieldsArray)
     {
+        #region Event
+
+        /// <summary>
+        /// Після збереження
+        /// </summary>
+        public event EventHandler? OnSaved;
+
+        #endregion
+
         /// <summary>
         /// Назва типу як задано в конфігураторі
         /// </summary>
@@ -77,7 +86,6 @@ namespace AccountingSoftware
         protected async Task<bool> BaseSave()
         {
             bool result;
-
             char? operation = null;
 
             if (IsNew)
@@ -101,8 +109,7 @@ namespace AccountingSoftware
             }
 
             IsSave = result;
-            
-            //!!!Event Save
+            if (IsSave && OnSaved != null) OnSaved.Invoke(this, EventArgs.Empty);
 
             if (result)
             {

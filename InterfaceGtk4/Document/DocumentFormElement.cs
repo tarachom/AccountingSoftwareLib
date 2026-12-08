@@ -104,7 +104,11 @@ public abstract partial class DocumentFormElement : FormElement
         DefaultGrabFocus();
 
         NotebookFunc?.SpinnerOn(GetName());
+
+        await AssignValueStart();
         await AssignValue();
+        await AssignValueEnd();
+
         NotebookFunc?.SpinnerOff(GetName());
     }
 
@@ -137,13 +141,17 @@ public abstract partial class DocumentFormElement : FormElement
     /// <param name="closePage"></param>
     async void BeforeAndAfterSave(bool spendDoc, bool closePage = false)
     {
-        GetValue();
+        bool isNew = IsNew;
 
         NotebookFunc?.SensitivePage(GetName(), false);
         NotebookFunc?.SpinnerOn(GetName());
 
+        GetValueStart();
+        GetValue();
+        GetValueEnd();
+
         bool isSave = await Save();
-        bool isSpend = (spendDoc || !IsNew) && await SpendTheDocument(isSave && spendDoc);
+        bool isSpend = (spendDoc || !isNew) && await SpendTheDocument(isSave && spendDoc);
 
         NotebookFunc?.SpinnerOff(GetName());
         NotebookFunc?.SensitivePage(GetName(), true);
@@ -153,7 +161,7 @@ public abstract partial class DocumentFormElement : FormElement
             if (CallBack_OnSelectPointer != null && UniqueID != null)
                 CallBack_OnSelectPointer.Invoke(UniqueID);
 
-            if (IsNew)
+            if (isNew)
                 CallBack_LoadRecords?.Invoke(UniqueID);
 
             if (closePage && isSpend)
