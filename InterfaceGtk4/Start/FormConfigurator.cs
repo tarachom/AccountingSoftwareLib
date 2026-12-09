@@ -182,11 +182,23 @@ public abstract partial class FormConfigurator : Window
 
         menu.Append("Вихід", "app.quit");
 
-        MenuButton button = MenuButton.New();
-        button.SetIconName("open-menu-symbolic");
-        button.SetMenuModel(menu);
+        //Основне меню
+        {
+            MenuButton button = MenuButton.New();
+            button.SetIconName("open-menu-symbolic");
+            button.SetMenuModel(menu);
 
-        HeaderBar.PackStart(button);
+            HeaderBar.PackStart(button);
+        }
+
+        // Кнопка збереження конфігурації
+        {
+            Button button = ImageLabelButton.NewWithImageAndText("document-save", "Зберегти");
+            button.TooltipText = "Зберегти конфігурацію";
+            button.ActionName = "app.save_configuration";
+
+            HeaderBar.PackStart(button);
+        }
     }
 
     #endregion
