@@ -207,11 +207,11 @@ public abstract class ConfiguratorTree
             separator.MarginEnd = 10;
             HBoxToolbar.Append(separator);
 
-            Button button = Button.NewFromIconName("go-up");
+            Button button = ImageLabelButton.NewWithImageAndText("go-up", "Відкрити", "imagelabelbutton");
             button.AddCssClass("toolbar");
             button.AddCssClass("flat");
             button.MarginEnd = 5;
-            button.TooltipText = "Відкрити окремо";
+            button.TooltipText = "Відкрити окремо як вкладку";
             button.OnClicked += (_, _) => Toolbar.OpenNewTab(button);
             HBoxToolbar.Append(button);
         }

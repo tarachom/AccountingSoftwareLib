@@ -63,7 +63,7 @@ public abstract partial class DirectoryFormJournalSmallTree : DirectoryFormJourn
     {
         //Відкрити в блокноті
         {
-            Button button = Button.NewFromIconName("go-up");
+            Button button = ImageLabelButton.NewWithImageAndText("go-up", "Відкрити", "imagelabelbutton");
             button.AddCssClass("toolbar");
             button.AddCssClass("flat");
             button.MarginEnd = 5;

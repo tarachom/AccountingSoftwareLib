@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+    <template class="ImageLabelButton" parent="GtkButton">
+        <child>
+            <object class="GtkBox">
+                <child>
+                    <object class="GtkImage" id="image">
+                        <property name="margin-end">10</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkLabel" id="label">
+                        <style>
+                            <class name="imagelabelbutton"/>
+                        </style>
+                    </object>
+                </child>
+            </object>
+        </child>
+    </template>
+</interface>

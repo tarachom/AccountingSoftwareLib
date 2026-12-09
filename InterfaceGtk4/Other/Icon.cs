@@ -59,6 +59,7 @@ public static class ForInformation
 
     public static Pixbuf? Check { get; } = Pixbuf.NewFromFile($"{AppContext.BaseDirectory}images/16/check.png");
     public static Pixbuf? Grid { get; } = Pixbuf.NewFromFile($"{AppContext.BaseDirectory}images/16/grid.png");
+    public static Pixbuf? GoUp { get; } = Pixbuf.NewFromFile($"{AppContext.BaseDirectory}images/16/goup.png");
 }
 
 /// <summary>

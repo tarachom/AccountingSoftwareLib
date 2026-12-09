@@ -29,8 +29,5 @@ namespace InterfaceGtk4;
 [GObject.Subclass<FormTablePart>]
 public abstract partial class DirectoryFormTablePart : FormTablePart
 {
-    partial void Initialize()
-    {
-        
-    }
+    partial void Initialize() { }
 }

@@ -59,7 +59,8 @@ columnview listview row cell:not(:first-child) {
 }
 
 columnview listview row cell {
-    border-bottom: 1px solid shade(#cccccc, 1.2); /* тест #cecaca */
+    border-bottom: 1px solid shade(#cccccc, 1.2);
+    /* тест #cecaca */
 }
 
 /* Ще потрібно пропрацювати прибирання впливу виділеного рядка */
@@ -70,7 +71,7 @@ columnview row:selected button.link>label {
 }
 
 box.toolbar-container {
-    background-color: alpha(currentColor, 0.05); 
+    background-color: alpha(currentColor, 0.05);
     padding: 3px 3px;
 }
 
@@ -86,6 +87,18 @@ button.toolbar {
 
 entry.error {
     border: 1px solid red;
+}
+
+/* ------------------ Кнопки контроли--------------->>> */
+
+label.imagelabelbutton {
+    color: black;
+}
+
+image.imagelabelbutton {
+    color: black;
+    opacity: 1;
+    filter: brightness(0);
 }
 
 /* ------------------ Клітинки табличної частини --------------->>> */
@@ -154,7 +167,8 @@ columnview listview row cell box.pointer .text {
     padding-right: 3px;
 }
 
-/* ComboTextTablePartCell */ /* OBSOLETE */
+/* ComboTextTablePartCell */
+/* OBSOLETE */
 columnview listview row cell box.combotext combobox button.combo {
     padding: 0px 3px;
     margin: 0;
@@ -280,14 +294,15 @@ columnview row cell box.datetime .button image,
 columnview row cell box.time .button image,
 columnview row cell box.text .button image {
     opacity: 0;
-    transition: opacity 0.3s ease-in-out; /* Плавність появи */
+    transition: opacity 0.3s ease-in-out;
+    /* Плавність появи */
 }
 
 /* Показуємо картинку */
 columnview row:hover cell box.pointer .button image,
 columnview row:hover cell box.datetime .button image,
 columnview row:hover cell box.time .button image,
-columnview row:hover cell box.text .button image  {
+columnview row:hover cell box.text .button image {
     opacity: 1;
 }
 
@@ -295,7 +310,7 @@ columnview row:hover cell box.text .button image  {
 columnview row:selected cell box.pointer .button image,
 columnview row:selected cell box.datetime .button image,
 columnview row:selected cell box.time .button image,
-columnview row:selected cell box.text .button image  {
+columnview row:selected cell box.text .button image {
     opacity: 1;
 }
 
