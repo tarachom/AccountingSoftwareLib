@@ -107,7 +107,8 @@ public abstract partial class FormTablePart : Form
         HBoxToolbarTop.AddCssClass("toolbar-container");
 
         {
-            Button button = Button.NewFromIconName("new");
+            Button button = Button.New();
+            button.Child = Image.NewFromPaintable(Icon.ForMenu.New);
             button.AddCssClass("toolbar");
             button.AddCssClass("flat");
             button.MarginEnd = 5;
@@ -117,7 +118,8 @@ public abstract partial class FormTablePart : Form
         }
 
         {
-            Button button = Button.NewFromIconName("copy");
+            Button button = Button.New();
+            button.Child = Image.NewFromPaintable(Icon.ForMenu.Copy);
             button.AddCssClass("toolbar");
             button.AddCssClass("flat");
             button.MarginEnd = 5;
@@ -127,7 +129,8 @@ public abstract partial class FormTablePart : Form
         }
 
         {
-            Button button = Button.NewFromIconName("delete");
+            Button button = Button.New();
+            button.Child = Image.NewFromPaintable(Icon.ForMenu.Delete);
             button.AddCssClass("toolbar");
             button.AddCssClass("flat");
             button.MarginEnd = 5;
