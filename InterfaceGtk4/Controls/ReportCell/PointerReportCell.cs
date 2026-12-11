@@ -36,7 +36,11 @@ public partial class PointerReportCell : LabelReportCell
     partial void Initialize()
     {
         GestureClick gesture = GestureClick.New();
-        gesture.OnPressed += (_, args) => { if (OnActivate != null && Pointer != null && args.NPress >= 2) OnActivate.Invoke(Pointer); };
+        gesture.OnPressed += (_, args) =>
+        {
+            if (OnActivate != null && args.NPress >= 2 && Pointer != null && !Pointer.IsEmpty())
+                OnActivate.Invoke(Row, Pointer);
+        };
         AddController(gesture);
     }
 
@@ -50,7 +54,7 @@ public partial class PointerReportCell : LabelReportCell
     /// <summary>
     /// Процедура для відкриття
     /// </summary>
-    public Action<Pointer>? OnActivate { get; set; } = null;
+    public Action<GObject.Object?, Pointer>? OnActivate { get; set; } = null;
 
     /// <summary>
     /// Запис даних в клітинку

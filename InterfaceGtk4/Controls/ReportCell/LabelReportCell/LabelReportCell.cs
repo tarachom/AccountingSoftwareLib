@@ -37,6 +37,8 @@ public partial class LabelReportCell : Box, IReportCell
 
     public static LabelReportCell New() => NewWithProperties([]);
 
+    public GObject.Object? Row { get; set; }
+
     /// <summary>
     /// Запис даних в клітинку
     /// </summary>

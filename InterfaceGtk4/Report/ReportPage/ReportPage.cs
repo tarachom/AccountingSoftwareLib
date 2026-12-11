@@ -43,7 +43,22 @@ public partial class ReportPage : Box
     [Connect("button_export_excel")] Button buttonExportExcel;
     [Connect("vbox_head")] Box vBoxHead;
     [Connect("column_view")] ColumnView columnView;
+
+    partial void Initialize()
+    {
+        buttonExportExcel.OnClicked += async (_, _) =>
+        {
+            if (OnExcel != null)
+                await OnExcel.Invoke();
+        };
+    }
+
     public static ReportPage New() => NewWithProperties([]);
+
+    /// <summary>
+    /// Процедура для вигрузки в ексель
+    /// </summary>
+    public Func<Task>? OnExcel { get; set; }
 
     /// <summary>
     /// Створення колонок із налаштувань та заповнення даними
@@ -65,16 +80,24 @@ public partial class ReportPage : Box
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Child is IReportCell cell && listItem.Item is T row)
+                    {
                         cell.SetValue(column.Value(row)); //Встановлення значень
+                        cell.Row = row; //Поточний рядок
+                    }
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Child is IReportCell cell)
+                    {
                         cell.SetValue(null); //Обнулення значень
+                        cell.Row = null; //Обнулення поточна рядка
+                    }
                 };
 
                 ColumnViewColumn columnItem = ColumnViewColumn.New(column.Title, factory);
+                if (column.FixedWidth.HasValue) columnItem.FixedWidth = column.FixedWidth.Value;
+                if (column.Visible.HasValue) columnItem.Visible = column.Visible.Value;
                 columnItem.Resizable = true;
 
                 columnView.AppendColumn(columnItem);

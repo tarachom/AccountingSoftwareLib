@@ -188,4 +188,26 @@ public static class FunctionForInterfaces
     public record DirectoryElementTwoBoxes(Box MainBox, Box TopBox, Box TopStartBox, Box TopEndBox);
 
     #endregion
+
+    #region Report
+
+    /// <summary>
+    /// Для звіту з двома блоками
+    /// </summary>
+    /// <returns>record ReportTwoBoxes</returns>
+    public static ReportTwoBoxes ForReportTwoBoxes()
+    {
+        Builder builder = GetBuilder("ReportTwoBoxes.ui");
+
+        Box MainBox = builder.GetObject("MainBox") as Box ?? throw new Exception();
+        Box TopBox = builder.GetObject("TopBox") as Box ?? throw new Exception();
+        Box TopStartBox = builder.GetObject("TopStartBox") as Box ?? throw new Exception();
+        Box TopEndBox = builder.GetObject("TopEndBox") as Box ?? throw new Exception();
+
+        return new(MainBox, TopBox, TopStartBox, TopEndBox);
+    }
+
+    public record ReportTwoBoxes(Box MainBox, Box TopBox, Box TopStartBox, Box TopEndBox);
+
+    #endregion
 }

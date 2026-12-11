@@ -51,10 +51,26 @@ public abstract partial class FormReport : Form
         Append(HBoxTop);
 
         //Середній блок
-        HBoxBody.MarginBottom = 2;
+        HBoxBody.MarginBottom = 10;
         Append(HBoxBody);
+
+        BuildInterface(HBoxBody);
 
         //Блокнот
         Append(NotebookFuncReport.CreateNotebook(null, true));
     }
+
+    #region Abstract Function
+
+    /// <summary>
+    /// Побудова інтерфейсу
+    /// </summary>
+    protected virtual void BuildInterface(Box box) { }
+
+    /// <summary>
+    /// Присвоєння значень
+    /// </summary>
+    public virtual Task SetValue()=> Task.CompletedTask;
+
+    #endregion
 }

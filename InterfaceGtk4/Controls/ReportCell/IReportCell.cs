@@ -28,6 +28,8 @@ namespace InterfaceGtk4;
 /// </summary>
 public interface IReportCell
 {
+    public GObject.Object? Row { get; set; }
+    
     /// <summary>
     /// Запис даних в клітинку
     /// </summary>

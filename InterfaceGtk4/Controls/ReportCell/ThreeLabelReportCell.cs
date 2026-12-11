@@ -30,6 +30,8 @@ public partial class ThreeLabelReportCell : Box, IReportCell
     public LabelReportCell Cell2 { get; } = LabelReportCell.New();
     public LabelReportCell Cell3 { get; } = LabelReportCell.New();
 
+    public GObject.Object? Row { get; set; }
+
     public void SetValue(params ReadOnlySpan<object?> p)
     {
         Cell1.SetValue(p is { Length: > 0 } ? p[0] : null);

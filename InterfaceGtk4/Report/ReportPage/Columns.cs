@@ -36,6 +36,9 @@ public record Columns<T> where T : GObject.Object
     /// </summary>
     public string Title { get; set; } = "";
 
+    public bool? Visible { get; set; } = null;
+    public int? FixedWidth { get; set; } = null;
+
     /// <summary>
     /// Функція створення клітинки
     /// </summary>
@@ -45,4 +48,6 @@ public record Columns<T> where T : GObject.Object
     /// Функція заповнення даними
     /// </summary>
     public required Func<T, object?[]?> Value { get; init; }
+
+    public T? Row { get; init; } = null;
 }
