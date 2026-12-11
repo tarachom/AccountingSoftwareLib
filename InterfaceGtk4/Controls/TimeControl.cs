@@ -47,7 +47,7 @@ public partial class TimeControl : Box
         Append(entry);
 
         //Button
-        bOpenPopover.Child = Image.NewFromPixbuf(Icon.ForButton.Find);
+        bOpenPopover.Child = Image.NewFromPaintable(Icon.ForButton.Find); //Image.NewFromPixbuf(Icon.ForButton.Find);
         bOpenPopover.OnClicked += OnOpenPopover;
         Append(bOpenPopover);
     }

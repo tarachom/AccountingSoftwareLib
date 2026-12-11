@@ -22,6 +22,7 @@ limitations under the License.
 */
 
 using Gtk;
+using Gdk;
 using Gio;
 using AccountingSoftware;
 using InterfaceGtkLib;
@@ -38,7 +39,7 @@ public abstract partial class FormGeneral : Window
     partial void Initialize()
     {
         SetDefaultSize(1200, 900);
-        SetIconName("program_logo");
+        SetIconName("logo");
         Maximized = true;
 
         //HeaderBar
@@ -199,11 +200,9 @@ public abstract partial class FormGeneral : Window
         scroll.SetPolicy(PolicyType.Never, PolicyType.Never);
         scroll.Child = vBox;
 
-        void Add(string name, Action<LinkButton> action, string image)
+        void Add(string name, Action<LinkButton> action, Texture texture)
         {
-            string path = Path.Combine(AppContext.BaseDirectory, $"images/{image}");
-
-            Picture picture = Picture.NewForFilename(path);
+            Picture picture = Picture.NewForPaintable(texture);
             picture.MarginTop = 5;
             picture.SetSizeRequest(48, 48);
 
@@ -229,14 +228,14 @@ public abstract partial class FormGeneral : Window
             vBox.Append(link);
         }
 
-        Add("Документи", Documents, "documents.png");
-        Add("Журнали", Journals, "journal.png");
-        Add("Звіти", Reports, "report.png");
-        Add("Довідники", Directory, "directory.png");
-        Add("Регістри", Registers, "register.png");
-        Add("Сервіс", Service, "service.png");
-        Add("Обробки", Processing, "working.png");
-        Add("Налаштування", Settings, "preferences.png");
+        Add("Документи", Documents, Icon.ForLeftMenu.Documents);
+        Add("Журнали", Journals, Icon.ForLeftMenu.Journal);
+        Add("Звіти", Reports, Icon.ForLeftMenu.Reports);
+        Add("Довідники", Directory, Icon.ForLeftMenu.Directory);
+        Add("Регістри", Registers, Icon.ForLeftMenu.Register);
+        Add("Сервіс", Service, Icon.ForLeftMenu.Service);
+        Add("Обробки", Processing, Icon.ForLeftMenu.Working);
+        Add("Налаштування", Settings, Icon.ForLeftMenu.Preferences);
 
         hbox.Append(scroll);
     }

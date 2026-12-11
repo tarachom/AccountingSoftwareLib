@@ -21,7 +21,7 @@ limitations under the License.
 Сайт:     accounting.org.ua
 */
 
-using GdkPixbuf;
+using Gdk;
 using Gtk;
 
 namespace InterfaceGtk4;
@@ -49,15 +49,15 @@ public partial class ImageTablePartCell : Box
 
     public static ImageTablePartCell New() => NewWithProperties([]);
 
-    public static ImageTablePartCell NewFromPixbuf(Pixbuf? pixbuf)
+    public static ImageTablePartCell NewFromTexture(Texture? texture)
     {
         ImageTablePartCell img = NewWithProperties([]);
-        img.SetImage(pixbuf);
+        img.SetImage(texture);
 
         return img;
     }
 
-    public void SetImage(Pixbuf? pixbuf) => img.SetFromPixbuf(pixbuf);
+    public void SetImage(Texture? texture) => img.SetFromPaintable(texture);
 
     /// <summary>
     /// Видаляє із hBox віджет img і замість нього ставить Spinner.

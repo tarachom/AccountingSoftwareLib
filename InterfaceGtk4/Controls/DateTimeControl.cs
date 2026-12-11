@@ -46,7 +46,7 @@ public partial class DateTimeControl : Box
         Append(entry);
 
         //Button
-        bOpenCalendar.Child = Image.NewFromPixbuf(Icon.ForButton.Find);
+        bOpenCalendar.Child = Image.NewFromPaintable(Icon.ForButton.Find);
         bOpenCalendar.OnClicked += OnOpenCalendar;
         Append(bOpenCalendar);
     }

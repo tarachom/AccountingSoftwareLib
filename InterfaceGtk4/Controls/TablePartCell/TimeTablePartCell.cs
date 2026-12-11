@@ -47,7 +47,7 @@ public partial class TimeTablePartCell : Box
 
         //Select
         {
-            buttonSelect.Child = Image.NewFromPixbuf(Icon.ForInformation.Grid);
+            buttonSelect.Child = Image.NewFromPaintable(Icon.ForInformation.Grid);
             buttonSelect.OnClicked += OnOpenSelect;
             buttonSelect.TooltipText = "Вибрати";
             buttonSelect.AddCssClass("button");

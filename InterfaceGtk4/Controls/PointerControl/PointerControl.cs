@@ -42,10 +42,10 @@ public partial class PointerControl : Box
 
     partial void Initialize()
     {
-        buttonOpen.Child = Image.NewFromPixbuf(Icon.ForButton.Find);
+        buttonOpen.Child = Image.NewFromPaintable(Icon.ForButton.Find);
         buttonOpen.OnClicked += OpenSelect;
 
-        buttonClear.Child = Image.NewFromPixbuf(Icon.ForButton.Clean);
+        buttonClear.Child = Image.NewFromPaintable(Icon.ForButton.Clean);
         buttonClear.OnClicked += OnClear;
     }
 

@@ -21,7 +21,7 @@ limitations under the License.
 Сайт:     accounting.org.ua
 */
 
-using GdkPixbuf;
+using Gdk;
 using Gtk;
 
 namespace InterfaceGtk4;
@@ -53,22 +53,22 @@ public partial class ImageLabelTablePartCell : Box
 
     public static ImageLabelTablePartCell New() => NewWithProperties([]);
 
-    public static ImageLabelTablePartCell NewFromPixbuf(Pixbuf? pixbuf)
+    public static ImageLabelTablePartCell NewFromTexture(Texture? texture)
     {
         ImageLabelTablePartCell img = NewWithProperties([]);
-        img.SetImage(pixbuf);
+        img.SetImage(texture);
 
         return img;
     }
 
-    public void SetImage(Pixbuf? pixbuf) => img.SetFromPixbuf(pixbuf);
+    public void SetImage(Texture? texture) => img.SetFromPaintable(texture);
 
     public void SetText(string? text) => label.SetText(text ?? "");
     public void SetText(object? text) => label.SetText(text?.ToString() ?? "");
 
-    public void SetImageAndText(Pixbuf? pixbuf, string? text) 
+    public void SetImageAndText(Texture? texture, string? text)
     {
-        img.SetFromPixbuf(pixbuf);
+        img.SetFromPaintable(texture);
         label.SetText(text ?? "");
     }
 

@@ -21,17 +21,47 @@ limitations under the License.
 Сайт:     accounting.org.ua
 */
 
-using GdkPixbuf;
+using Gdk;
+using Gtk;
 
 namespace InterfaceGtk4.Icon;
+
+public class Icon
+{
+    public static Texture Load(string name) => Texture.NewFromBytes(AssemblyResource.Load(name));
+}
+
+public static class ForMenu
+{
+    public static Texture Copy { get; } = Icon.Load("svg/copy.svg");
+    public static Texture Delete { get; } = Icon.Load("svg/delete.svg");
+    public static Texture Edit { get; } = Icon.Load("svg/edit.svg");
+    public static Texture New { get; } = Icon.Load("svg/new.svg");
+    public static Texture Reload { get; } = Icon.Load("svg/reload.svg");
+}
+
+/// <summary>
+/// Для лівого меню
+/// </summary>
+public static class ForLeftMenu
+{
+    public static Texture Directory { get; } = Icon.Load("left_menu/directory.png");
+    public static Texture Documents { get; } = Icon.Load("left_menu/documents.png");
+    public static Texture Reports { get; } = Icon.Load("big/report.png");
+    public static Texture Journal { get; } = Icon.Load("left_menu/journal.png");
+    public static Texture Preferences { get; } = Icon.Load("left_menu/preferences.png");
+    public static Texture Register { get; } = Icon.Load("left_menu/register.png");
+    public static Texture Service { get; } = Icon.Load("left_menu/service.png");
+    public static Texture Working { get; } = Icon.Load("left_menu/working.png");
+}
 
 /// <summary>
 /// Для форм
 /// </summary>
 public static class ForForm
 {
-    public static string General { get; } = $"{AppContext.BaseDirectory}images/form.ico";
-    public static string Configurator { get; } = $"{AppContext.BaseDirectory}images/configurator.ico";
+    public static Texture General { get; } = Icon.Load("ico/form.ico");
+    public static Texture Configurator { get; } = Icon.Load("ico/configurator.ico");
 }
 
 /// <summary>
@@ -39,9 +69,8 @@ public static class ForForm
 /// </summary>
 public static class ForButton
 {
-    public static Pixbuf? Find { get; } = Pixbuf.NewFromFile($"{AppContext.BaseDirectory}images/find.png");
-    public static Pixbuf? Clean { get; } = Pixbuf.NewFromFile($"{AppContext.BaseDirectory}images/clean.png");
-    public static Pixbuf? Doc { get; } = Pixbuf.NewFromFile($"{AppContext.BaseDirectory}images/doc.png");
+    public static Texture Find { get; } = Icon.Load("16/find.png");
+    public static Texture Clean { get; } = Icon.Load("16/clean.png");
 }
 
 /// <summary>
@@ -49,17 +78,17 @@ public static class ForButton
 /// </summary>
 public static class ForInformation
 {
-    public static Pixbuf? Ok { get; } = Pixbuf.NewFromFile($"{AppContext.BaseDirectory}images/16/ok.png");
-    public static Pixbuf? Error { get; } = Pixbuf.NewFromFile($"{AppContext.BaseDirectory}images/16/error.png");
+    public static Texture Ok { get; } = Icon.Load("16/ok.png");
+    public static Texture Error { get; } = Icon.Load("16/error.png");
+    public static Texture Info { get; } = Icon.Load("16/info.png");
 
-    public static Pixbuf? Info { get; } = Pixbuf.NewFromFile($"{AppContext.BaseDirectory}images/16/info.png");
-    public static Pixbuf? Lock { get; } = Pixbuf.NewFromFile($"{AppContext.BaseDirectory}images/16/lock.png");
-    public static Pixbuf? Key { get; } = Pixbuf.NewFromFile($"{AppContext.BaseDirectory}images/16/key.png");
-    public static Pixbuf? Synchronizing { get; } = Pixbuf.NewFromFile($"{AppContext.BaseDirectory}images/16/synchronizing.png");
+    public static Texture Lock { get; } = Icon.Load("16/lock.png");
+    public static Texture Key { get; } = Icon.Load("16/key.png");
+    public static Texture Synchronizing { get; } = Icon.Load("16/synchronizing.png");
 
-    public static Pixbuf? Check { get; } = Pixbuf.NewFromFile($"{AppContext.BaseDirectory}images/16/check.png");
-    public static Pixbuf? Grid { get; } = Pixbuf.NewFromFile($"{AppContext.BaseDirectory}images/16/grid.png");
-    public static Pixbuf? GoUp { get; } = Pixbuf.NewFromFile($"{AppContext.BaseDirectory}images/16/goup.png");
+    public static Texture Check { get; } = Icon.Load("16/check.png");
+    public static Texture Grid { get; } = Icon.Load("16/grid.png");
+    public static Texture GoUp { get; } = Icon.Load("16/goup.png");
 }
 
 /// <summary>
@@ -67,9 +96,9 @@ public static class ForInformation
 /// </summary>
 public static class ForInformationBig
 {
-    public static Pixbuf? Error { get; } = Pixbuf.NewFromFile($"{AppContext.BaseDirectory}images/error.png");
-    public static Pixbuf? Ok { get; } = Pixbuf.NewFromFile($"{AppContext.BaseDirectory}images/ok.png");
-    public static Pixbuf? File { get; } = Pixbuf.NewFromFile($"{AppContext.BaseDirectory}images/report.png");
+    public static Texture Error { get; } = Icon.Load("big/error.png");
+    public static Texture Ok { get; } = Icon.Load("big/ok.png");
+    public static Texture File { get; } = Icon.Load("big/report.png");
 }
 
 /// <summary>
@@ -77,8 +106,8 @@ public static class ForInformationBig
 /// </summary>
 public static class ForTabularLists
 {
-    public static Pixbuf? Normal { get; } = Pixbuf.NewFromFile($"{AppContext.BaseDirectory}images/doc.png");
-    public static Pixbuf? Delete { get; } = Pixbuf.NewFromFile($"{AppContext.BaseDirectory}images/doc_delete.png");
+    public static Texture Normal { get; } = Icon.Load("16/doc.png");
+    public static Texture Delete { get; } = Icon.Load("16/doc_delete.png");
 }
 
 /// <summary>
@@ -86,24 +115,27 @@ public static class ForTabularLists
 /// </summary>
 public static class ForTree
 {
-    public static Pixbuf? Normal { get; } = Pixbuf.NewFromFile($"{AppContext.BaseDirectory}images/folder.png");
-    public static Pixbuf? Delete { get; } = Pixbuf.NewFromFile($"{AppContext.BaseDirectory}images/folder_delete.png");
+    public static Texture Normal { get; } = Icon.Load("16/folder.png");
+    public static Texture Delete { get; } = Icon.Load("16/folder_delete.png");
 }
 
+/// <summary>
+/// Для конфігуратора
+/// </summary>
 public static class ForConfigurator
 {
-    public static Pixbuf? Table { get; } = Pixbuf.NewFromFile($"{AppContext.BaseDirectory}images/conf/table.png");
-    public static Pixbuf? Document { get; } = Pixbuf.NewFromFile($"{AppContext.BaseDirectory}images/conf/document.png");
-    public static Pixbuf? Register { get; } = Pixbuf.NewFromFile($"{AppContext.BaseDirectory}images/conf/register.png");
-    public static Pixbuf? Fields { get; } = Pixbuf.NewFromFile($"{AppContext.BaseDirectory}images/conf/fields.png");
-    public static Pixbuf? RegFields { get; } = Pixbuf.NewFromFile($"{AppContext.BaseDirectory}images/conf/reg_fields.png");
-    public static Pixbuf? Calculator { get; } = Pixbuf.NewFromFile($"{AppContext.BaseDirectory}images/conf/calculator.png");
-    public static Pixbuf? Field { get; } = Pixbuf.NewFromFile($"{AppContext.BaseDirectory}images/conf/field.png");
-    public static Pixbuf? List { get; } = Pixbuf.NewFromFile($"{AppContext.BaseDirectory}images/conf/list.png");
-    public static Pixbuf? Const { get; } = Pixbuf.NewFromFile($"{AppContext.BaseDirectory}images/conf/const.png");
-    public static Pixbuf? Func { get; } = Pixbuf.NewFromFile($"{AppContext.BaseDirectory}images/conf/func.png");
-    public static Pixbuf? Form { get; } = Pixbuf.NewFromFile($"{AppContext.BaseDirectory}images/conf/form.png");
-    public static Pixbuf? Journal { get; } = Pixbuf.NewFromFile($"{AppContext.BaseDirectory}images/conf/journal.png");
-    public static Pixbuf? Sheets { get; } = Pixbuf.NewFromFile($"{AppContext.BaseDirectory}images/conf/sheets.png");
-    public static Pixbuf? CSharp { get; } = Pixbuf.NewFromFile($"{AppContext.BaseDirectory}images/conf/csharp.png");
+    public static Texture Table { get; } = Icon.Load("conf/table.png");
+    public static Texture Document { get; } = Icon.Load("conf/document.png");
+    public static Texture Register { get; } = Icon.Load("conf/register.png");
+    public static Texture Fields { get; } = Icon.Load("conf/fields.png");
+    public static Texture RegFields { get; } = Icon.Load("conf/reg_fields.png");
+    public static Texture Calculator { get; } = Icon.Load("conf/calculator.png");
+    public static Texture Field { get; } = Icon.Load("conf/field.png");
+    public static Texture List { get; } = Icon.Load("conf/list.png");
+    public static Texture Const { get; } = Icon.Load("conf/const.png");
+    public static Texture Func { get; } = Icon.Load("conf/func.png");
+    public static Texture Form { get; } = Icon.Load("conf/form.png");
+    public static Texture Journal { get; } = Icon.Load("conf/journal.png");
+    public static Texture Sheets { get; } = Icon.Load("conf/sheets.png");
+    public static Texture CSharp { get; } = Icon.Load("conf/csharp.png");
 }

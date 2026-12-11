@@ -64,7 +64,7 @@ public abstract partial class Form : Box
     public static void CreateLink(Box parent, string caption, Action? func = null)
     {
         Box hBox = New(Orientation.Horizontal, 0);
-        hBox.Append(Image.NewFromIconName("doc"));
+        hBox.Append(Image.NewFromPaintable(Icon.ForTabularLists.Normal));
 
         Label label = Label.New(caption);
         label.MarginStart = 5;

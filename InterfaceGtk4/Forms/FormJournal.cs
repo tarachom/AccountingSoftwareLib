@@ -267,7 +267,7 @@ public abstract partial class FormJournal : Form
                 Box hBox = New(Orientation.Horizontal, 0);
 
                 //Картинка на початку елемента меню
-                Image image = Image.NewFromIconName("doc");
+                Image image = Image.NewFromPaintable(Icon.ForTabularLists.Normal);
                 image.MarginStart = 5;
                 hBox.Append(image);
 

@@ -161,7 +161,7 @@ public partial class ActiveUsersView : Box
             {
                 ListItem listItem = (ListItem)args.Object;
                 ItemRow? itemrow = (ItemRow?)listItem.Item;
-                listItem.SetChild(ImageTablePartCell.NewFromPixbuf((itemrow?.Master ?? false) ? Icon.ForInformation.Check : null));
+                listItem.SetChild(ImageTablePartCell.NewFromTexture((itemrow?.Master ?? false) ? Icon.ForInformation.Check : null));
             };
             ColumnViewColumn column = ColumnViewColumn.New("Розрахунок", factory);
             Grid.AppendColumn(column);

@@ -2,6 +2,7 @@ using Gtk;
 using GObject;
 using AccountingSoftware;
 using GdkPixbuf;
+using Gdk;
 
 namespace InterfaceGtk4;
 
@@ -30,7 +31,7 @@ public partial class CommonForms_ErrorOrInfoMessageOutputRow : ListBoxRow
     /// </summary>
     public void SetData(Dictionary<string, object> row, CommonForms_ErrorOrInfoMessageOutput owner)
     {
-        Pixbuf? imagePixBuff = row["message_type"] switch
+        Texture texture = row["message_type"] switch
         {
             'E' => Icon.ForInformationBig.Error,
             'I' => Icon.ForInformationBig.Ok,
@@ -38,7 +39,7 @@ public partial class CommonForms_ErrorOrInfoMessageOutputRow : ListBoxRow
             _ => Icon.ForInformationBig.Error
         };
 
-        image.SetFromPixbuf(imagePixBuff);
+        image.SetFromPaintable(texture);
 
         labelDateTime.SetMarkup($"<i>{row["date"]}</i>");
         labelProcess.SetMarkup($"<i>{row["process"]}</i>");

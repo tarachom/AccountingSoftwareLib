@@ -58,13 +58,13 @@ public partial class SearchControl : Box
         Append(entrySearch);
 
         Button bSearch = Button.New();
-        bSearch.Child = Image.NewFromPixbuf(Icon.ForButton.Find);
+        bSearch.Child = Image.NewFromPaintable(Icon.ForButton.Find);
         //bSearch.MarginEnd = 2;
         bSearch.OnClicked += (_, _) => Search();
         Append(bSearch);
 
         Button bClear = Button.New();
-        bClear.Child = Image.NewFromPixbuf(Icon.ForButton.Clean);
+        bClear.Child = Image.NewFromPaintable(Icon.ForButton.Clean);
         bClear.OnClicked += (_, _) => Clear?.Invoke();
         Append(bClear);
     }

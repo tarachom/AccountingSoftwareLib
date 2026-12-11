@@ -209,7 +209,7 @@ public class NotebookFunction
         Box hBoxIconOrSpinner = Box.New(Orientation.Horizontal, 0);
         hBoxIconOrSpinner.Name = "BoxIconOrSpinner";
         hBoxIconOrSpinner.MarginEnd = 5;
-        hBoxIconOrSpinner.Append(Image.NewFromIconName("doc"));
+        hBoxIconOrSpinner.Append(Image.NewFromPaintable(Icon.ForTabularLists.Normal));
 
         //Ico / BoxIconOrSpinner
         hBox.Append(hBoxIconOrSpinner);
@@ -311,7 +311,7 @@ public class NotebookFunction
                                 return sp;
                             }
                             else
-                                return Image.NewFromIconName("doc");
+                                return Image.NewFromPaintable(Icon.ForTabularLists.Normal);
                         }
 
                         BoxIconOrSpinner.Append(get(active));

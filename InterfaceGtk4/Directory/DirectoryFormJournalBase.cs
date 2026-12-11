@@ -306,7 +306,8 @@ public abstract partial class DirectoryFormJournalBase : FormJournal
 
         //Новий
         {
-            Button button = Button.NewFromIconName("new");
+            Button button = Button.New();
+            button.Child = Image.NewFromPaintable(Icon.ForMenu.New);
             button.AddCssClass("toolbar");
             button.AddCssClass("flat");
             button.MarginEnd = 5;
@@ -317,7 +318,8 @@ public abstract partial class DirectoryFormJournalBase : FormJournal
 
         //Редагувати
         {
-            Button button = Button.NewFromIconName("edit");
+            Button button = Button.New();
+            button.Child = Image.NewFromPaintable(Icon.ForMenu.Edit);
             button.AddCssClass("toolbar");
             button.AddCssClass("flat");
             button.MarginEnd = 5;
@@ -327,7 +329,8 @@ public abstract partial class DirectoryFormJournalBase : FormJournal
         }
 
         {
-            Button button = Button.NewFromIconName("refresh");
+            Button button = Button.New();
+            button.Child = Image.NewFromPaintable(Icon.ForMenu.Reload);
             button.AddCssClass("toolbar");
             button.AddCssClass("flat");
             button.MarginEnd = 5;
@@ -337,7 +340,8 @@ public abstract partial class DirectoryFormJournalBase : FormJournal
         }
 
         {
-            Button button = Button.NewFromIconName("copy");
+            Button button = Button.New();
+            button.Child = Image.NewFromPaintable(Icon.ForMenu.Copy);
             button.AddCssClass("toolbar");
             button.AddCssClass("flat");
             button.MarginEnd = 5;
@@ -347,7 +351,8 @@ public abstract partial class DirectoryFormJournalBase : FormJournal
         }
 
         {
-            Button button = Button.NewFromIconName("delete");
+            Button button = Button.New();
+            button.Child = Image.NewFromPaintable(Icon.ForMenu.Delete);
             button.AddCssClass("toolbar");
             button.AddCssClass("flat");
             button.MarginEnd = 5;
@@ -357,7 +362,8 @@ public abstract partial class DirectoryFormJournalBase : FormJournal
         }
 
         {
-            Button button = Button.NewFromIconName("find");
+            Button button = Button.New();
+            button.Child = Image.NewFromPaintable(Icon.ForButton.Find);
             button.AddCssClass("toolbar");
             button.AddCssClass("flat");
             button.MarginEnd = 5;

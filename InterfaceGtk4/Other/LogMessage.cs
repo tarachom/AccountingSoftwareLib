@@ -86,7 +86,8 @@ public partial class LogMessage : Box
     {
         Image Img()
         {
-            Image image = Image.NewFromPixbuf(typeMsg switch
+            
+            Image image = Image.NewFromPaintable(typeMsg switch
             {
                 TypeMessage.Ok => Icon.ForInformation.Ok,
                 TypeMessage.Error => Icon.ForInformation.Error,

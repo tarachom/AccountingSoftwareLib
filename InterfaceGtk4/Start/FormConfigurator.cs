@@ -22,6 +22,7 @@ limitations under the License.
 */
 
 using Gtk;
+using Gdk;
 using AccountingSoftware;
 using InterfaceGtkLib;
 
@@ -36,7 +37,7 @@ public abstract partial class FormConfigurator : Window
     partial void Initialize()
     {
         SetDefaultSize(1200, 900);
-        SetIconName("program_logo");
+        SetIconName("logo");
         Maximized = true;
 
         //HeaderBar
@@ -213,11 +214,9 @@ public abstract partial class FormConfigurator : Window
         scroll.SetPolicy(PolicyType.Never, PolicyType.Never);
         scroll.Child = vBox;
 
-        void Add(string name, string? fullname, Action<LinkButton> action, string image)
+        void Add(string name, string? fullname, Action<LinkButton> action, Texture texture)
         {
-            string path = Path.Combine(AppContext.BaseDirectory, $"images/{image}");
-
-            Picture picture = Picture.NewForFilename(path);
+            Picture picture = Picture.NewForPaintable(texture);
             picture.MarginTop = 5;
             picture.SetSizeRequest(48, 48);
 
@@ -249,15 +248,15 @@ public abstract partial class FormConfigurator : Window
             vBox.Append(link);
         }
 
-        Add("Константи", "Контанти", Constants, "directory.png");
-        Add("Довідники", "Довідники", Directory, "directory.png");
-        Add("Документи", "Документи", Documents, "documents.png");
-        Add("Перелічення", "Перелічення", Enums, "directory.png");
-        Add("Журнали", "Журнали", Journals, "journal.png");
-        Add("Регістри інформації", "Регістри інформації", RegistersInformation, "register.png");
-        Add("Регістри накопичення", "Регістри накопичення", RegistersAccumulation, "register.png");
-        Add("Налаштування", "Налаштування", async (_) => await PageSettings(), "preferences.png");
-        Add("Обробки", "Обробки", async (_) => await Processing(), "working.png");
+        Add("Константи", "Контанти", Constants, Icon.ForLeftMenu.Directory);
+        Add("Довідники", "Довідники", Directory, Icon.ForLeftMenu.Directory);
+        Add("Документи", "Документи", Documents, Icon.ForLeftMenu.Documents);
+        Add("Перелічення", "Перелічення", Enums, Icon.ForLeftMenu.Directory);
+        Add("Журнали", "Журнали", Journals, Icon.ForLeftMenu.Journal);
+        Add("Регістри інформації", "Регістри інформації", RegistersInformation, Icon.ForLeftMenu.Register);
+        Add("Регістри накопичення", "Регістри накопичення", RegistersAccumulation, Icon.ForLeftMenu.Register);
+        Add("Налаштування", "Налаштування", async (_) => await PageSettings(), Icon.ForLeftMenu.Preferences);
+        Add("Обробки", "Обробки", async (_) => await Processing(), Icon.ForLeftMenu.Working);
 
         hbox.Append(scroll);
     }

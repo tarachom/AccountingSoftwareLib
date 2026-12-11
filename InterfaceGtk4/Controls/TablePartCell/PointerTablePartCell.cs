@@ -53,7 +53,7 @@ public abstract partial class PointerTablePartCell : Box
 
         //Select
         {
-            buttonSelect.Child = Image.NewFromPixbuf(Icon.ForButton.Find);
+            buttonSelect.Child = Image.NewFromPaintable(Icon.ForButton.Find);
             buttonSelect.OnClicked += Select;
             buttonSelect.TooltipText = "Вибрати";
             buttonSelect.AddCssClass("button");
