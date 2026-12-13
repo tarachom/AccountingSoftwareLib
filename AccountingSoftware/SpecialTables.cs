@@ -124,7 +124,7 @@ namespace AccountingSoftware
         /// Функція повертає текстове представлення для вкзаного типу даних і унікального ідентифікатора.
         /// В залежності від типу даних відбувається вибірка відповідних полів які відмічені галочкою Представлення в конфігураторі з відповідних таблиць.  
         /// </summary>
-        public static readonly string CompisitePresentation = "func_special_composite_presentation";
+        public static readonly string CompositePresentation = "func_special_composite_presentation";
 
         /*
         В базі даних створюються дві функції з назвою func_special_composite_presentation але з різними параметрами:
