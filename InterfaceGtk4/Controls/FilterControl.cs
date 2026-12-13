@@ -27,6 +27,7 @@ limitations under the License.
 
 */
 
+using AccountingSoftware;
 using Gtk;
 
 namespace InterfaceGtk4;
@@ -51,9 +52,9 @@ public partial class FilterControl : Box
     /// Рекорд для колекції
     /// </summary>
     /// <param name="Field">Поле</param>
-    /// <param name="GetValueFunc">Функція яка повертає значення</param>
+    /// <param name="GetWhereFunc">Функція яка повертає відбір</param>
     /// <param name="IsOn">Включено / Виключено</param>
-    public record FilterListItem(string Field, Func<object> GetValueFunc, Switch IsOn);
+    public record FilterListItem(Func<Where> GetWhereFunc, Switch IsOn);
 
     /// <summary>
     /// Список для фільтрів

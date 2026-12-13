@@ -143,8 +143,7 @@ public abstract class ConfiguratorTree
         //Новий
         if (Toolbar.Add != null)
         {
-            Button button = Button.New();
-            button.Child = Image.NewFromPaintable(Icon.ForMenu.New);
+            Button button = ImageButton.NewWithImage(Icon.ForMenu.New);
             button.AddCssClass("toolbar");
             button.AddCssClass("flat");
             button.MarginEnd = 5;
@@ -156,8 +155,7 @@ public abstract class ConfiguratorTree
         //Редагувати
         if (Toolbar.Edit != null)
         {
-            Button button = Button.New();
-            button.Child = Image.NewFromPaintable(Icon.ForMenu.Edit);
+            Button button = ImageButton.NewWithImage(Icon.ForMenu.Edit);
             button.AddCssClass("toolbar");
             button.AddCssClass("flat");
             button.MarginEnd = 5;
@@ -168,8 +166,7 @@ public abstract class ConfiguratorTree
 
         //Оновити
         {
-            Button button = Button.New();
-            button.Child = Image.NewFromPaintable(Icon.ForMenu.Reload);
+            Button button = ImageButton.NewWithImage(Icon.ForMenu.Reload);
             button.AddCssClass("toolbar");
             button.AddCssClass("flat");
             button.MarginEnd = 5;
@@ -181,8 +178,7 @@ public abstract class ConfiguratorTree
         //Копіювати
         if (Toolbar.Copy != null)
         {
-            Button button = Button.New();
-            button.Child = Image.NewFromPaintable(Icon.ForMenu.Copy);
+            Button button = ImageButton.NewWithImage(Icon.ForMenu.Copy);
             button.AddCssClass("toolbar");
             button.AddCssClass("flat");
             button.MarginEnd = 5;
@@ -194,8 +190,7 @@ public abstract class ConfiguratorTree
         //Видалити
         if (Toolbar.Delete != null)
         {
-            Button button = Button.New();
-            button.Child = Image.NewFromPaintable(Icon.ForMenu.Delete);
+            Button button = ImageButton.NewWithImage(Icon.ForMenu.Delete);
             button.AddCssClass("toolbar");
             button.AddCssClass("flat");
             button.MarginEnd = 5;

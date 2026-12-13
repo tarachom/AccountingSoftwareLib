@@ -98,6 +98,11 @@ namespace AccountingSoftware
         /// <returns>Ідентифікатор у вигляді тексту</returns>
         public override string ToString() => $"{{\"uid\": \"{UniqueID}\", \"name\": \"{Name}\"}}";
 
+        /// <summary>
+        /// Див UniqueID.ToSqlWhere()
+        /// </summary>
+        public string ToSqlWhere() => UniqueID.ToSqlWhere();
+
         public override int GetHashCode() => HashCode.Combine(UniqueID.UGuid);
 
         public override bool Equals(object? obj) => obj != null && UniqueID.UGuid == ((Pointer)obj).UniqueID.UGuid;

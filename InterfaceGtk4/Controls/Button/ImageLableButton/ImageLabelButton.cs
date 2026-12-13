@@ -21,8 +21,8 @@ limitations under the License.
 Сайт:     accounting.org.ua
 */
 
-using GdkPixbuf;
 using Gtk;
+using Gdk;
 using GObject;
 
 namespace InterfaceGtk4;
@@ -38,10 +38,10 @@ public partial class ImageLabelButton : Button
     [Connect("label")] protected Label label;
 
     public static new ImageLabelButton New() => NewWithProperties([]);
-    public static ImageLabelButton NewWithImageAndText(Pixbuf? pixbuf, string? text)
+    public static ImageLabelButton NewWithImageAndText(Texture? texture, string? text)
     {
         ImageLabelButton w = NewWithProperties([]);
-        w.SetImageAndText(pixbuf, text);
+        w.SetImageAndText(texture, text);
         return w;
     }
 
@@ -59,9 +59,9 @@ public partial class ImageLabelButton : Button
         label.SetText(text ?? "");
     }
 
-    public void SetImageAndText(Pixbuf? pixbuf, string? text)
+    public void SetImageAndText(Texture? texture, string? text)
     {
-        image.SetFromPixbuf(pixbuf);
+        image.SetFromPaintable(texture);
         label.SetText(text ?? "");
     }
 }

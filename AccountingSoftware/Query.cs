@@ -314,7 +314,7 @@ namespace AccountingSoftware
                                 if (field.UsingSQLToValue)
                                     query += " IS NULL";
                                 else
-                                    query += " /* For ISNULL set UsingSQLToValue = true */ ";
+                                    throw new Exception("For ISNULL set UsingSQLToValue = true");
                                 break;
                             }
                         case Comparison.NOTNULL:
@@ -322,7 +322,7 @@ namespace AccountingSoftware
                                 if (field.UsingSQLToValue)
                                     query += " IS NOT NULL";
                                 else
-                                    query += " /* For NOTNULL set UsingSQLToValue = true */ ";
+                                    throw new Exception("For NOTNULL set UsingSQLToValue = true");
                                 break;
                             }
                         case Comparison.BETWEEN:
@@ -330,7 +330,7 @@ namespace AccountingSoftware
                                 if (field.UsingSQLToValue)
                                     query += " BETWEEN " + field.Value;
                                 else
-                                    query += " /* For BETWEEN set UsingSQLToValue = true */ ";
+                                    throw new Exception("For BETWEEN set UsingSQLToValue = true");
                                 break;
                             }
                         case Comparison.LIKE:
@@ -360,6 +360,14 @@ namespace AccountingSoftware
                         case Comparison.LE:
                             {
                                 query += " <= " + (field.UsingSQLToValue ? field.Value : "@" + field.Alias);
+                                break;
+                            }
+                        case Comparison.Empty:
+                            {
+                                if (field.UsingSQLToValue)
+                                    query += " " + field.Value;
+                                else
+                                    throw new Exception("For Comparison.Empty set UsingSQLToValue = true");
                                 break;
                             }
 

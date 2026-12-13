@@ -8,24 +8,33 @@
     <property name="orientation">vertical</property>
     <property name="hexpand">1</property>
 
-    <!-- Верхній горизонтальний бокс -->
+    <!-- Експандер для відборів -->
     <child>
-      <object class="GtkBox" id="TopBox">
-        <property name="orientation">horizontal</property>
+      <object class="GtkExpander" id="FiltersExpander">
+        <property name="label">Параметри</property>
+        <property name="expanded">0</property>
 
-        <!-- Лівий вертикальний бокс -->
+        <!-- Верхній горизонтальний бокс -->
         <child>
-          <object class="GtkBox" id="TopStartBox">
-            <property name="orientation">vertical</property>
-            <property name="width-request">500</property>
-          </object>
-        </child>
+          <object class="GtkBox" id="TopBox">
+            <property name="orientation">horizontal</property>
 
-        <!-- Правий вертикальний бокс -->
-        <child>
-          <object class="GtkBox" id="TopEndBox">
-            <property name="orientation">vertical</property>
-            <property name="width-request">500</property>
+            <!-- Лівий вертикальний бокс -->
+            <child>
+              <object class="GtkBox" id="TopStartBox">
+                <property name="orientation">vertical</property>
+                <property name="width-request">500</property>
+              </object>
+            </child>
+
+            <!-- Правий вертикальний бокс -->
+            <child>
+              <object class="GtkBox" id="TopEndBox">
+                <property name="orientation">vertical</property>
+                <property name="width-request">500</property>
+              </object>
+            </child>
+
           </object>
         </child>
 

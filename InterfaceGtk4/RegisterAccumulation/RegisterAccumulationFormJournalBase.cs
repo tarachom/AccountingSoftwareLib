@@ -148,7 +148,7 @@ public abstract partial class RegisterAccumulationFormJournalBase : FormJournal
         Append(HBoxToolbarTop);
 
         {
-            Button button = Button.NewFromIconName("refresh");
+            Button button = ImageButton.NewWithImage(Icon.ForMenu.Reload);
             button.AddCssClass("toolbar");
             button.AddCssClass("flat");
             button.MarginEnd = 5;

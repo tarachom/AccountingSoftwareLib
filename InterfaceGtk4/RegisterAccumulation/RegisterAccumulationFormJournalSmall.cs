@@ -38,8 +38,6 @@ public abstract partial class RegisterAccumulationFormJournalSmall : FormJournal
 
     partial void Initialize()
     {
-        if (GetType().Namespace == "InterfaceGtk4") return;
-
         GridModel();
 
         ScrollGrid.SetPolicy(PolicyType.Automatic, PolicyType.Automatic);

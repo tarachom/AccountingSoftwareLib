@@ -41,6 +41,7 @@ public partial class NumericTablePartCell : Box
         SetOrientation(Orientation.Vertical);
 
         numberFormatUA.NumberGroupSeparator = " ";
+        numberFormatUA.NumberDecimalSeparator = ",";
         numberFormatUA.NumberDecimalDigits = 2;
 
         entry.OnChanged += (_, _) => IsValid();
@@ -62,7 +63,7 @@ public partial class NumericTablePartCell : Box
             if (value_ != value)
             {
                 value_ = value;
-                entry.SetText(value_ == 0 ? "" : value_.ToString("N", numberFormatUA));
+                entry.SetText(value_ == 0 ? "" : value.ToString("#,##0.##", numberFormatUA));
                 entry.TooltipText = entry.GetText();
             }
         }
@@ -91,9 +92,9 @@ public partial class NumericTablePartCell : Box
             return;
         }
 
-        if (decimal.TryParse(entry.Text_, out decimal value) &&
+        if (decimal.TryParse(entry.Text_, NumberStyles.Number, numberFormatUA, out decimal value) &&
            //Або валідація не задана, або якщо задана тоді має виконуватися
-           (Validate == null || Validate != null && Validate.Invoke(value)))
+           (Validate == null || Validate.Invoke(value)))
         {
             value_ = value;
             OnСhanged?.Invoke();

@@ -113,5 +113,13 @@ namespace AccountingSoftware
         /// ToString
         /// </summary>
         public override string ToString() => UGuid.ToString();
+
+        /// <summary>
+        /// Функція формуває відбір для запиту в залежності чи пустий ідентифікатор чи ні.
+        /// Якщо ідентифікатор пустий повертає IS NULL
+        /// Якщо є ='{UGuid}'
+        /// </summary>
+        /// <returns>Текст запиту</returns>
+        public string ToSqlWhere() => IsEmpty() ? "IS NULL" : $"='{UGuid}'";
     }
 }

@@ -33,7 +33,7 @@ namespace InterfaceGtk4;
 public partial class ImageTablePartCell : Box
 {
     Box hBox = New(Orientation.Horizontal, 0);
-    Image img = Image.NewFromPixbuf(null);
+    Image img = Image.NewFromPaintable(null);
 
     partial void Initialize()
     {

@@ -149,8 +149,7 @@ public abstract partial class FormConfigurationSelection : Window
         vBox.Append(toolbarBox);
 
         {
-            Button button = Button.New();
-            button.Child = Image.NewFromPaintable(Icon.ForMenu.New);
+            Button button = ImageButton.NewWithImage(Icon.ForMenu.New);
             button.MarginEnd = 5;
             button.TooltipText = "Додати";
             button.OnClicked += OnAdd;
@@ -158,8 +157,7 @@ public abstract partial class FormConfigurationSelection : Window
         }
 
         {
-            Button button = Button.New();
-            button.Child = Image.NewFromPaintable(Icon.ForMenu.Edit);
+            Button button = ImageButton.NewWithImage(Icon.ForMenu.Edit);
             button.MarginEnd = 5;
             button.TooltipText = "Редагувати";
             button.OnClicked += OnEdit;
@@ -167,8 +165,7 @@ public abstract partial class FormConfigurationSelection : Window
         }
 
         {
-            Button button = Button.New();
-            button.Child = Image.NewFromPaintable(Icon.ForMenu.Copy);
+            Button button = ImageButton.NewWithImage(Icon.ForMenu.Copy);
             button.MarginEnd = 5;
             button.TooltipText = "Копіювати";
             button.OnClicked += OnCopy;
@@ -176,8 +173,7 @@ public abstract partial class FormConfigurationSelection : Window
         }
 
         {
-            Button button = Button.New();
-            button.Child = Image.NewFromPaintable(Icon.ForMenu.Delete);
+            Button button = ImageButton.NewWithImage(Icon.ForMenu.Delete);
             button.MarginEnd = 5;
             button.TooltipText = "Видалити";
             button.OnClicked += OnDelete;
