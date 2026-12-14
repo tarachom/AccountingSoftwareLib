@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--
-Інтерфейс для звіту
--->
+<!-- Інтерфейс для звіту -->
 <interface>
   <!-- Основний вертикальний бокс -->
   <object class="GtkBox" id="MainBox">
@@ -14,24 +12,51 @@
         <property name="label">Параметри</property>
         <property name="expanded">0</property>
 
-        <!-- Верхній горизонтальний бокс -->
+        <!--Контейнер для вмісту експандера -->
         <child>
-          <object class="GtkBox" id="TopBox">
-            <property name="orientation">horizontal</property>
+          <object class="GtkBox" id="FiltersBox">
+            <property name="spacing">10</property>
+            <property name="margin-top">10</property>
+            <property name="orientation">vertical</property>
 
-            <!-- Лівий вертикальний бокс -->
+            <!-- Горизонтальний бокс для періоду -->
             <child>
-              <object class="GtkBox" id="TopStartBox">
-                <property name="orientation">vertical</property>
-                <property name="width-request">500</property>
+              <object class="GtkBox" id="PeriodBox">
+                <property name="orientation">horizontal</property>
+
+                <!-- Лівий вертикальний бокс -->
+                <child>
+                  <object class="GtkBox" id="PeriodStartBox">
+                    <property name="margin-start">10</property>
+                    <property name="orientation">vertical</property>
+                    <property name="width-request">500</property>
+                  </object>
+                </child>
+
               </object>
             </child>
 
-            <!-- Правий вертикальний бокс -->
+            <!-- Верхній горизонтальний бокс -->
             <child>
-              <object class="GtkBox" id="TopEndBox">
-                <property name="orientation">vertical</property>
-                <property name="width-request">500</property>
+              <object class="GtkBox" id="TopBox">
+                <property name="orientation">horizontal</property>
+
+                <!-- Лівий вертикальний бокс -->
+                <child>
+                  <object class="GtkBox" id="TopStartBox">
+                    <property name="orientation">vertical</property>
+                    <property name="width-request">500</property>
+                  </object>
+                </child>
+
+                <!-- Правий вертикальний бокс -->
+                <child>
+                  <object class="GtkBox" id="TopEndBox">
+                    <property name="orientation">vertical</property>
+                    <property name="width-request">500</property>
+                  </object>
+                </child>
+
               </object>
             </child>
 

@@ -200,14 +200,16 @@ public static class FunctionForInterfaces
         Builder builder = GetBuilder("ReportTwoBoxes.ui");
 
         Box MainBox = builder.GetObject("MainBox") as Box ?? throw new Exception();
+        Box PeriodBox = builder.GetObject("PeriodBox") as Box ?? throw new Exception();
+        Box PeriodStartBox = builder.GetObject("PeriodStartBox") as Box ?? throw new Exception();
         Box TopBox = builder.GetObject("TopBox") as Box ?? throw new Exception();
         Box TopStartBox = builder.GetObject("TopStartBox") as Box ?? throw new Exception();
         Box TopEndBox = builder.GetObject("TopEndBox") as Box ?? throw new Exception();
 
-        return new(MainBox, TopBox, TopStartBox, TopEndBox);
+        return new(MainBox, PeriodBox, PeriodStartBox, TopBox, TopStartBox, TopEndBox);
     }
 
-    public record ReportTwoBoxes(Box MainBox, Box TopBox, Box TopStartBox, Box TopEndBox);
+    public record ReportTwoBoxes(Box MainBox, Box PeriodBox, Box PeriodStartBox, Box TopBox, Box TopStartBox, Box TopEndBox);
 
     #endregion
 }

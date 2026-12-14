@@ -56,6 +56,8 @@ public abstract partial class FormTablePart : Form
 
     partial void Initialize()
     {
+        Grid.Columns.OnItemsChanged += GridColumnsOnItemsChanged;
+
         Append(HBoxToolbarTop);
         CreateToolbar();
 
@@ -77,6 +79,26 @@ public abstract partial class FormTablePart : Form
     public abstract Task LoadRecords();
     public abstract Task SaveRecords();
     public abstract Task<bool> NewRecord();
+
+    /// <summary>
+    /// При створенні чи видаленні стовчиків
+    /// </summary>
+    /// <param name="sender">Модель стовпчиків</param>
+    /// <param name="args">
+    /// Аргументи:
+    /// args.Added — скільки стовпчиків додано
+    /// args.Removed — скільки видалено
+    /// args.Position — початковий індекс змін
+    /// </param>
+    protected virtual void GridColumnsOnItemsChanged(Gio.ListModel sender, Gio.ListModel.ItemsChangedSignalArgs args)
+    {
+        /* Приклад:
+        if (args.Added > 0)
+            for (uint i = 0; i < args.Added; i++)
+                if (sender.GetObject(args.Position + i) is ColumnViewColumn addedColumn)
+                    Console.WriteLine($"Додано стовпчик: {addedColumn.Title} на позицію {args.Position + i}");
+        */
+    }
 
     /// <summary>
     /// Оновлення всіх рядків одним пакетом
