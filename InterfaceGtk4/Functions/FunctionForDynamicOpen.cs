@@ -207,10 +207,31 @@ public abstract class FunctionForDynamicOpen(string namespaceProgram, string nam
             case TypeForm.Element:
                 {
                     Type? documentFunction = ExecutingAssembly.GetType($"{NamespaceProgram}.{typeDoc}_Функції");
-                    documentFunction?.GetMethod("OpenPageElement", BindingFlags.Public | BindingFlags.Static)?.Invoke(documentFunction, [false, uniqueID, null]);
+                    documentFunction?.GetMethod("OpenPageElement", BindingFlags.Public | BindingFlags.Static)?.Invoke(documentFunction, [false, uniqueID, null, null]);
 
                     return true;
                 }
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    /// Відкриває довідник або документ по повному типу
+    /// </summary>
+    /// <param name="pointerType">Повний тип - Документи.* або Довідники.*</param>
+    /// <param name="uniqueID">Ідентифікатор</param>
+    /// <param name="keyForSetting">Ключ для налаштування користувача</param>
+    /// <param name="typeForm">Тип форми яку треба відкрити</param>
+    public async Task<bool> OpenDirectoryOrDocument(string pointerType, UniqueID? uniqueID = null, string keyForSetting = "", TypeForm typeForm = TypeForm.Journal)
+    {
+        var (r, group, type) = Configuration.PointerParse(pointerType, out _);
+        if (r)
+        {
+            if (group == "Довідники")
+                await OpenDirectoryByType(type, uniqueID, typeForm);
+            else if (group == "Документи")
+                await OpenDocumentByType(type, uniqueID, keyForSetting, typeForm);
         }
 
         return false;

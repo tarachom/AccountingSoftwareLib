@@ -48,8 +48,12 @@ public partial class ReportPage : Box
     {
         buttonExportExcel.OnClicked += async (_, _) =>
         {
+            buttonExportExcel.Sensitive = false;
+            
             if (OnExcel != null)
                 await OnExcel.Invoke();
+
+            buttonExportExcel.Sensitive = true;
         };
     }
 

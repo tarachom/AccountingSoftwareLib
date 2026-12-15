@@ -42,10 +42,18 @@ public abstract partial class FormReport : Form
     /// </summary>
     protected Box HBoxBody = New(Orientation.Horizontal, 0);
 
+    /// <summary>
+    /// Період
+    /// </summary>
+    public PeriodControl Period { get; } = PeriodControl.New();
+
     protected NotebookFunction NotebookFuncReport { get; } = new NotebookFunction();
 
     partial void Initialize()
     {
+        Period.OnlyDate = true;
+        Period.Changed = async () => PeriodChanged();
+
         //Кнопки
         HBoxTop.MarginBottom = 10;
         Append(HBoxTop);
@@ -70,7 +78,27 @@ public abstract partial class FormReport : Form
     /// <summary>
     /// Присвоєння значень
     /// </summary>
-    public virtual Task SetValue()=> Task.CompletedTask;
+    public virtual async Task SetValue() => await BeforeSetValue();
+
+    /// <summary>
+    /// Додаткова функція яка викликається із SetValue
+    /// </summary>
+    protected virtual Task BeforeSetValue() => Task.CompletedTask;
+
+    /// <summary>
+    /// При зміні періоду в контролі Period
+    /// </summary>
+    protected virtual void PeriodChanged() { }
+
+    #endregion
+
+    #region Key
+
+    /// <summary>
+    /// Додатковий ключ форми журналу для налаштувань
+    /// Використовується для ідентифікації форми
+    /// </summary>
+    public string KeyForSetting { get; set; } = "";
 
     #endregion
 }

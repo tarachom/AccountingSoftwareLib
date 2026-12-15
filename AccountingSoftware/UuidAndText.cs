@@ -109,6 +109,37 @@ namespace AccountingSoftware
         }
 
         /// <summary>
+        /// Новий композитний тип
+        /// </summary>
+        /// <param name="uuid">Унікальний ідентифікатор Guid</param>
+        /// <param name="text">Текст</param>
+        /// <param name="name">Назва</param>
+        /*public UuidAndText(object? uuid, object? text, object? name = null)
+        {
+            if (uuid != null && uuid != DBNull.Value && uuid is Guid guid)
+                Uuid = guid;
+
+            Text = text?.ToString() ?? "";
+            Name = name?.ToString() ?? "";
+        }*/
+
+        /// <summary>
+        /// Новий композитний тип
+        /// </summary>
+        /// <param name="uuidAndText">Унікальний ідентифікатор UuidAndText</param>
+        /// <param name="name">Назва</param>
+        public UuidAndText(object? uuidAndText, object? name = null)
+        {
+            if (uuidAndText != null && uuidAndText is UuidAndText uuid)
+            {
+                Uuid = uuid.Uuid;
+                Text = uuid.Text;
+            }
+
+            Name = name?.ToString() ?? "";
+        }
+
+        /// <summary>
         /// Вказівник
         /// </summary>
         [PgName("uuid")]
@@ -141,7 +172,7 @@ namespace AccountingSoftware
         /// Унікальний ідентифікатор
         /// </summary>
         /// <returns>Новий UniqueID</returns>
-        public UniqueID UniqueID() => new(Uuid);
+        public UniqueID UniqueID { get => new(Uuid); }
 
         /// <summary>
         /// Функція повертає тип у форматі NameAndText, де Назва це група а Текст це тип даних

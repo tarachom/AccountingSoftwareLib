@@ -167,7 +167,7 @@ public abstract partial class CompositePointerControlTablePartCell : PointerTabl
                 page.GetType().GetProperty("PopoverParent")?.SetValue(page, popover);
 
                 //Елемент який потрібно виділити в списку
-                page.GetType().GetProperty("SelectPointerItem")?.SetValue(page, pointer.UniqueID());
+                page.GetType().GetProperty("SelectPointerItem")?.SetValue(page, pointer.UniqueID);
 
                 //Вибір дозволено коли TypeSelectSensetive == true
                 if (TypeSelectSensetive)
@@ -175,7 +175,7 @@ public abstract partial class CompositePointerControlTablePartCell : PointerTabl
                     string propertyName = PointerName switch { "Документи" => "DocumentPointerItem", "Довідники" => "DirectoryPointerItem", _ => "" };
 
                     //Елемент для вибору
-                    page.GetType().GetProperty(propertyName)?.SetValue(page, pointer.UniqueID());
+                    page.GetType().GetProperty(propertyName)?.SetValue(page, pointer.UniqueID);
 
                     //Функція зворотнього виклику при виборі
                     Action<UniqueID>? callBackAction = x =>
